@@ -1,0 +1,14 @@
+{
+  "name": "finora",
+  "private": true,
+  "workspaces": ["backend", "frontend"],
+  "scripts": {
+    "dev:backend": "npm run dev -w backend",
+    "dev:frontend": "npm run dev -w frontend",
+    "build": "npm run build -w backend && npm run build -w frontend",
+    "lint": "npm run lint -w backend && npm run lint -w frontend",
+    "db:up": "docker compose up -d db",
+    "db:apply": "docker exec -i finora-db psql -U finora -d finora -v ON_ERROR_STOP=1 < supabase/local/0000_auth_shim.sql && docker exec -i finora-db psql -U finora -d finora -v ON_ERROR_STOP=1 < supabase/migrations/0001_extensions_and_enums.sql && docker exec -i finora-db psql -U finora -d finora -v ON_ERROR_STOP=1 < supabase/migrations/0002_identity_and_core.sql && docker exec -i finora-db psql -U finora -d finora -v ON_ERROR_STOP=1 < supabase/migrations/0003_operations.sql && docker exec -i finora-db psql -U finora -d finora -v ON_ERROR_STOP=1 < supabase/migrations/0004_indexes.sql && docker exec -i finora-db psql -U finora -d finora -v ON_ERROR_STOP=1 < supabase/migrations/0005_rls_policies.sql && docker exec -i finora-db psql -U finora -d finora -v ON_ERROR_STOP=1 < supabase/migrations/0006_phase2.sql && docker exec -i finora-db psql -U finora -d finora -v ON_ERROR_STOP=1 < supabase/migrations/0007_ledger_integrity.sql && docker exec -i finora-db psql -U finora -d finora -v ON_ERROR_STOP=1 < supabase/migrations/0008_accounting_ops.sql && docker exec -i finora-db psql -U finora -d finora -v ON_ERROR_STOP=1 < supabase/migrations/0009_admin_delete_guc.sql && docker exec -i finora-db psql -U finora -d finora -v ON_ERROR_STOP=1 < supabase/migrations/0010_company_logo.sql && docker exec -i finora-db psql -U finora -d finora -v ON_ERROR_STOP=1 < supabase/migrations/0011_profile_avatar.sql && docker exec -i finora-db psql -U finora -d finora -v ON_ERROR_STOP=1 < supabase/seed.sql",
+    "db:test": "docker exec -i finora-db psql -U finora -d finora -v ON_ERROR_STOP=1 < supabase/tests/phase1_integrity.sql"
+  }
+}

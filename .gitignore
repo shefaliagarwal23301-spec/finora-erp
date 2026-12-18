@@ -1,0 +1,23 @@
+# dependencies
+node_modules/
+
+# builds
+.next/
+dist/
+out/
+
+# env files — never commit secrets
+.env
+.env.*
+!.env.example
+!.env.local.example
+
+# logs and local artifacts
+*.log
+.devtoken
+.screens/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/

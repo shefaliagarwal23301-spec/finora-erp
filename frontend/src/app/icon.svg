@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="finoraTop" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#67C6FF"/>
+      <stop offset="100%" stop-color="#0066FF"/>
+    </linearGradient>
+    <linearGradient id="finoraStem" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0066FF"/>
+      <stop offset="100%" stop-color="#08245E"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="#061C42"/>
+  <path d="M21 22 C23 15, 29 12, 37 12 L48 12 C51 12, 52 15, 49 18 C46 21, 41 21, 36 21 L29 21 C26 21, 24 23, 23 26 Z" fill="url(#finoraTop)"/>
+  <path d="M18 33 C19 27, 24 25, 31 25 L41 25 C43 25, 44 28, 41 31 C39 33, 35 33, 31 33 L27 33 L24 48 C23 51, 20 53, 17 51 C15 49, 15 46, 16 42 Z" fill="url(#finoraStem)"/>
+</svg>
