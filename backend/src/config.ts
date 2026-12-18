@@ -14,7 +14,10 @@ export const config = {
   // Secret used to verify Supabase access tokens (HS256).
   jwtSecret: process.env.SUPABASE_JWT_SECRET ?? 'dev-only-finora-secret-change-me',
   devAuth: (process.env.DEV_AUTH ?? 'false') === 'true',
-  corsOrigins: (process.env.CORS_ORIGIN ?? 'http://localhost:3000').split(',').map((s) => s.trim()),
+  corsOrigins: (process.env.CORS_ORIGIN ?? 'http://localhost:3000')
+    .split(',')
+    .map((s) => s.trim().replace(/\/$/, ''))
+    .filter(Boolean),
 
   // Supabase Auth. When these are set the backend creates and invites real users.
   // Turned off, DEV_AUTH issues local tokens instead and no password is stored.

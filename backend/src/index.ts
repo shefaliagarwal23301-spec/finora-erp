@@ -126,6 +126,10 @@ app.use((error: unknown, req: express.Request, res: express.Response, _next: exp
   res.status(500).json({ error: { code: 'internal_error', message: 'Something went wrong on our side' } });
 });
 
-app.listen(config.port, () => {
-  logger.info({ port: config.port, devAuth: config.devAuth }, 'FINORA API listening');
-});
+if (!process.env.VERCEL) {
+  app.listen(config.port, () => {
+    logger.info({ port: config.port, devAuth: config.devAuth }, 'FINORA API listening');
+  });
+}
+
+export default app;
