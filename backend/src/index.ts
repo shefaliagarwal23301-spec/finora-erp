@@ -32,7 +32,10 @@ app.disable('x-powered-by');
 app.set('trust proxy', 1);
 
 // Security headers. This is a JSON API, so no page-level CSP is needed.
-app.use(helmet({ contentSecurityPolicy: false, crossOriginResourcePolicy: { policy: 'same-site' } }));
+const helmetFactory =
+  (helmet as unknown as { default?: (options?: Record<string, unknown>) => express.RequestHandler }).default ??
+  (helmet as unknown as (options?: Record<string, unknown>) => express.RequestHandler);
+app.use(helmetFactory({ contentSecurityPolicy: false, crossOriginResourcePolicy: { policy: 'same-site' } }));
 // 6 MB covers a 5 MB receipt as base64. Every other route sends small JSON bodies.
 app.use(express.json({ limit: '6mb' }));
 

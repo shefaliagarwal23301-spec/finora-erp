@@ -166,8 +166,14 @@ journalRouter.post(
     try {
       const body = createSchema.parse(req.body);
       const auth = req.auth!;
+      const normalizedLines = body.lines.map((l) => ({
+        accountId: l.accountId!,
+        debit: money(l.debit),
+        credit: money(l.credit),
+        description: l.description,
+      }));
 
-      if (!body.post && !linesBalance(body.lines.map((l) => ({ ...l, debit: money(l.debit), credit: money(l.credit) })))) {
+      if (!body.post && !linesBalance(normalizedLines)) {
         // Drafts may be unbalanced while being prepared; only check the basic shape.
         if (body.lines.every((l) => l.debit === 0 && l.credit === 0)) {
           throw badRequest('Add debit or credit amounts to the lines');
@@ -176,13 +182,13 @@ journalRouter.post(
 
       const result = await withTransaction(async (client) => {
         await lockCompany(client, auth.companyId);
-        await assertOwnedAccounts(client, auth.companyId, body.lines.map((l) => l.accountId));
+        await assertOwnedAccounts(client, auth.companyId, normalizedLines.map((l) => l.accountId));
         try {
           return await createJournalEntry(client, {
             companyId: auth.companyId,
             date: body.entryDate,
             memo: body.memo,
-            lines: body.lines,
+            lines: normalizedLines,
             source: 'manual',
             userId: auth.userId,
             draft: !body.post,
