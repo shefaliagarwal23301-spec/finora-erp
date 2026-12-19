@@ -89,7 +89,7 @@ function getInitials(name: string | undefined): string {
 }
 
 export function AppShell({ children }: { children: React.ReactNode }) {
-  const pathname = usePathname();
+  const pathname = usePathname() ?? '';
   const router = useRouter();
   const { me, signOut, token, canDo } = useAuth();
 

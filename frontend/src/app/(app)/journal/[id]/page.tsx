@@ -12,7 +12,8 @@ import type { JournalEntryDetail } from '@/lib/types';
 import { Alert, DemoBadge, ErrorState, PageHeader, Spinner, StatusPill, TableSkeleton } from '@/components/ui';
 
 export default function JournalEntryPage() {
-  const params = useParams<{ id: string }>();
+  const rawParams = useParams<{ id: string }>();
+  const params = { id: rawParams?.id ?? '' };
   const router = useRouter();
   const { token, me, can } = useAuth();
   const queryClient = useQueryClient();

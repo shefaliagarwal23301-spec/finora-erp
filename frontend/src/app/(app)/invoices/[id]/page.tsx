@@ -49,7 +49,7 @@ interface Invoice {
 interface BankAccount { id: string; name: string; balance: number }
 
 export default function InvoiceDetailPage() {
-  const { id } = useParams<{ id: string }>();
+  const id = useParams<{ id: string }>()?.id ?? '';
   const { token, me } = useAuth();
   const queryClient = useQueryClient();
   const [amount, setAmount] = useState('');

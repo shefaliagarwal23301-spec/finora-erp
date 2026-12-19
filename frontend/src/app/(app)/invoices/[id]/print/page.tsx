@@ -64,7 +64,7 @@ interface PrintData {
 }
 
 export default function InvoicePrintPage() {
-  const { id } = useParams<{ id: string }>();
+  const id = useParams<{ id: string }>()?.id ?? '';
   const { token, me } = useAuth();
   const currency = me?.company.currency ?? 'INR';
 

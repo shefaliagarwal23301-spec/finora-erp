@@ -10,7 +10,7 @@ import { Alert, Spinner } from '@/components/ui';
 
 function VerifyEmailContent() {
   const params = useSearchParams();
-  const email = params.get('email') ?? '';
+  const email = params?.get('email') ?? '';
   const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
   const [error, setError] = useState<string | null>(null);
 

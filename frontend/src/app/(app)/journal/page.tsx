@@ -20,7 +20,7 @@ function JournalListPage() {
   const { token, me, can } = useAuth();
   const router = useRouter();
   const params = useSearchParams();
-  const urlSearch = params.get('search') ?? '';
+  const urlSearch = params?.get('search') ?? '';
   const [page, setPage] = useState(1);
   const [status, setStatus] = useState('');
   const [hideReversed, setHideReversed] = useState(false);

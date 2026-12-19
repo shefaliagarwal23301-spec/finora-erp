@@ -42,8 +42,14 @@ app.use(express.json({ limit: '6mb' }));
 app.use(
   cors({
     origin: (origin, callback) => {
-      // Allow non-browser clients (no Origin) and configured frontend origins.
-      if (!origin || config.corsOrigins.includes(origin)) return callback(null, true);
+      // Allow non-browser clients (no Origin), configured origins, and Vercel's own deployment origins.
+      const vercelOrigins = [
+        process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : '',
+        process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : '',
+      ].filter(Boolean);
+      if (!origin || config.corsOrigins.includes(origin) || vercelOrigins.includes(origin)) {
+        return callback(null, true);
+      }
       callback(new Error('Origin not allowed'));
     },
     allowedHeaders: ['Content-Type', 'Authorization'],
@@ -53,7 +59,7 @@ app.use(
 );
 app.use(pinoHttp({ logger, autoLogging: config.nodeEnv !== 'test' }));
 
-app.get('/health', async (_req, res) => {
+app.get(['/health', '/api/health'], async (_req, res) => {
   try {
     await pool.query('select 1');
     res.json({ status: 'ok' });
@@ -129,7 +135,7 @@ app.use((error: unknown, req: express.Request, res: express.Response, _next: exp
   res.status(500).json({ error: { code: 'internal_error', message: 'Something went wrong on our side' } });
 });
 
-if (!process.env.VERCEL) {
+if (!process.env.VERCEL && !process.env.NEXT_RUNTIME) {
   app.listen(config.port, () => {
     logger.info({ port: config.port, devAuth: config.devAuth }, 'FINORA API listening');
   });
