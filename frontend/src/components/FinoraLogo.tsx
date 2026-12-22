@@ -63,46 +63,71 @@ export function FinoraLogo({
   align = 'center',
 }: FinoraLogoProps) {
   const isDarkBg = variant === 'dark';
-  const markSize = size === 'sm' ? 'h-9 w-9' : size === 'lg' ? 'h-14 w-14' : 'h-11 w-11';
+  const markSize = size === 'sm' ? 'h-8 w-8' : size === 'lg' ? 'h-12 w-12' : 'h-10 w-10';
+  const boxPad = size === 'sm' ? 'p-2.5 rounded-2xl' : size === 'lg' ? 'p-3.5 rounded-[22px]' : 'p-3 rounded-2xl';
   const wordSize =
-    size === 'sm' ? 'text-[20px]' : size === 'lg' ? 'text-[34px]' : 'text-[26px]';
+    size === 'sm' ? 'text-[21px]' : size === 'lg' ? 'text-[35px]' : 'text-[27px]';
 
   return (
     <div className={`inline-flex flex-col ${align === 'center' ? 'items-center text-center' : 'items-start text-left'}`}>
       <div className="relative inline-flex items-center justify-center">
+        {/* Outer Neon Halo */}
         <span
           aria-hidden="true"
-          className={`pointer-events-none absolute inset-0 rounded-full blur-lg ${
-            isDarkBg ? 'bg-[#38BDF8]/30 scale-125' : 'bg-[#2785FF]/20 scale-110'
+          className={`pointer-events-none absolute -inset-1.5 rounded-3xl blur-xl ${
+            isDarkBg ? 'bg-[#38BDF8]/40' : 'bg-[#1D74FF]/25'
           }`}
         />
-        <FinoraMark className={`relative ${markSize}`} />
-      </div>
-      <div className="mt-1 flex items-start">
+        {/* Sleek Glassmorphic Emblem Frame */}
         <span
-          className={`font-extrabold tracking-[0.14em] leading-none ${wordSize} ${
-            isDarkBg ? 'text-white drop-shadow-[0_2px_10px_rgba(56,189,248,0.35)]' : 'text-[#081C42]'
+          className={`relative inline-flex items-center justify-center ${boxPad} ${
+            isDarkBg
+              ? 'border border-[#38BDF8]/55 bg-gradient-to-br from-[#0B2D74]/95 via-[#071D4E]/95 to-[#1D74FF]/35 shadow-[0_0_26px_-4px_rgba(56,189,248,0.65),inset_0_1px_1px_rgba(255,255,255,0.35)]'
+              : 'border border-[#93C5FD]/80 bg-gradient-to-br from-white via-[#EFF6FF] to-[#DBEAFE] shadow-[0_10px_26px_-6px_rgba(13,71,227,0.35),inset_0_1px_1px_rgba(255,255,255,0.9)]'
+          }`}
+        >
+          <FinoraMark className={markSize} />
+        </span>
+      </div>
+
+      <div className="mt-2.5 flex items-start">
+        <span
+          className={`font-black tracking-[0.2em] leading-none ${wordSize} ${
+            isDarkBg
+              ? 'bg-gradient-to-r from-[#FFFFFF] via-[#BAE6FD] to-[#38BDF8] bg-clip-text text-transparent drop-shadow-[0_0_18px_rgba(56,189,248,0.65)]'
+              : 'bg-gradient-to-r from-[#061C42] via-[#0D47E3] to-[#0EA5E9] bg-clip-text text-transparent'
           }`}
         >
           FINORA
         </span>
-        <span className={`ml-0.5 text-[9px] font-bold ${isDarkBg ? 'text-blue-200' : 'text-[#081C42]'}`}>™</span>
+        <span
+          className={`ml-1 text-[9.5px] font-extrabold ${
+            isDarkBg ? 'text-[#7DD3FC] drop-shadow-[0_0_8px_#38BDF8]' : 'text-[#0D66F5]'
+          }`}
+        >
+          ™
+        </span>
       </div>
+
+      {/* Luminous Neon Divider Beam */}
+      <div className="mt-2 flex items-center justify-center gap-1.5">
+        <span
+          className={`h-[2px] w-16 rounded-full ${
+            isDarkBg
+              ? 'bg-gradient-to-r from-transparent via-[#38BDF8] to-transparent shadow-[0_0_12px_#38BDF8]'
+              : 'bg-gradient-to-r from-transparent via-[#1D74FF] to-transparent'
+          }`}
+        />
+      </div>
+
       {showSubtitle && (
-        <>
-          <p
-            className={`mt-1 text-[11px] font-medium tracking-wide ${
-              isDarkBg ? 'text-blue-200/90' : 'text-slate-600'
-            }`}
-          >
-            Financial Management ERP
-          </p>
-          <span
-            className={`mt-2 h-[2px] w-16 rounded-full ${
-              isDarkBg ? 'bg-sky-400/70' : 'bg-[#0066FF]/60'
-            }`}
-          />
-        </>
+        <p
+          className={`mt-1.5 text-[11px] font-semibold tracking-[0.12em] uppercase ${
+            isDarkBg ? 'text-sky-200/90' : 'text-[#526583]'
+          }`}
+        >
+          Financial Management ERP
+        </p>
       )}
     </div>
   );

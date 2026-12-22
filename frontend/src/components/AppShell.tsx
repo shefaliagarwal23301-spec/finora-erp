@@ -188,20 +188,29 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const notifCount = notifs.length > 0 ? Math.min(notifs.length, 9) : 0;
 
   const sidebarContent = (
-    <div className="relative flex h-full flex-col overflow-hidden bg-gradient-to-b from-[#041434] via-[#061C42] to-[#08265B] text-white select-none">
-      {/* Subtle neon ambient glow behind logo */}
-      <div className="pointer-events-none absolute -top-16 left-1/2 h-44 w-44 -translate-x-1/2 rounded-full bg-[#1D74FF]/25 blur-3xl" />
+    <div className="relative flex h-full flex-col overflow-hidden bg-gradient-to-b from-[#03102B] via-[#061C42] to-[#08265B] text-white select-none">
+      {/* Multi-layer neon ambient glow behind logo */}
+      <div className="pointer-events-none absolute -top-14 left-1/2 h-48 w-48 -translate-x-1/2 rounded-full bg-[#1D74FF]/35 blur-3xl" />
+      <div className="pointer-events-none absolute top-4 left-1/2 h-24 w-24 -translate-x-1/2 rounded-full bg-[#38BDF8]/25 blur-2xl" />
 
-      {/* Top FINORA Brand Mark */}
-      <div className="relative flex flex-col items-center px-5 pt-6 pb-5">
-        <Link href="/dashboard" className="transition hover:scale-[1.03]">
+      {/* Top FINORA Neon Brand Showcase */}
+      <div className="relative flex flex-col items-center px-5 pt-6 pb-4">
+        <Link href="/dashboard" className="transition duration-200 hover:scale-[1.03]">
           <FinoraLogo variant="dark" size="sm" showSubtitle={false} />
         </Link>
-        <span className="mt-2.5 inline-flex items-center gap-1.5 rounded-full border border-sky-400/25 bg-white/[0.06] px-2.5 py-0.5 text-[10px] font-semibold tracking-wider text-sky-200">
-          <span className="h-1.5 w-1.5 rounded-full bg-sky-400 shadow-[0_0_8px_#38BDF8]" />
-          SMART CLOUD ERP
+        <span className="mt-2.5 inline-flex items-center gap-2 rounded-full border border-[#38BDF8]/55 bg-gradient-to-r from-[#092763]/95 via-[#0E44AE]/80 to-[#092763]/95 px-3 py-1 text-[10px] font-bold tracking-[0.15em] shadow-[0_0_22px_-4px_rgba(56,189,248,0.7),inset_0_1px_0_rgba(255,255,255,0.25)]">
+          <span className="relative flex h-2 w-2">
+            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#38BDF8] opacity-75" />
+            <span className="relative inline-flex h-2 w-2 rounded-full bg-[#7DD3FC] shadow-[0_0_10px_#38BDF8]" />
+          </span>
+          <span className="bg-gradient-to-r from-white via-[#BAE6FD] to-[#7DD3FC] bg-clip-text text-transparent">
+            SMART CLOUD ERP
+          </span>
         </span>
       </div>
+
+      {/* Neon laser divider */}
+      <div className="mx-4 mb-2 h-px bg-gradient-to-r from-transparent via-[#38BDF8]/55 to-transparent shadow-[0_0_10px_rgba(56,189,248,0.65)]" />
 
       {/* Navigation Links with Smart Duotone Finance Icons */}
       <nav className="relative flex-1 overflow-y-auto px-3.5 py-1.5 space-y-1.5">
@@ -210,7 +219,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           href="/dashboard"
           className={`group flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-[13.5px] font-semibold transition ${
             matchesPath(pathname, '/dashboard')
-              ? 'bg-gradient-to-r from-[#0F52EB] via-[#1D74FF] to-[#2B8CFF] text-white shadow-[0_10px_24px_-6px_rgba(29,116,255,0.65)]'
+              ? 'border border-sky-300/40 bg-gradient-to-r from-[#0F52EB] via-[#1D74FF] to-[#2B8CFF] text-white shadow-[0_0_24px_-4px_rgba(56,189,248,0.65)]'
               : 'text-[#C6D5EC] hover:bg-white/[0.08] hover:text-white'
           }`}
         >
