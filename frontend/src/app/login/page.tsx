@@ -11,6 +11,7 @@ import { apiFetch } from '@/lib/api';
 import { demoMode, supabaseConfigured, useAuth } from '@/lib/auth';
 import { AuthBackdrop, AuthIllustration } from '@/components/AuthIllustration';
 import { FinoraLogo } from '@/components/FinoraLogo';
+import { SidebarFinanceIcon } from '@/components/FinanceIcons';
 import { Alert, PasswordInput, Spinner } from '@/components/ui';
 
 interface DevAccount {
@@ -78,40 +79,50 @@ export default function LoginPage() {
   return (
     <AuthBackdrop>
       <div className="mx-auto grid min-h-screen max-w-6xl items-center gap-12 px-4 py-10 sm:px-8 lg:grid-cols-[1.08fr_440px]">
-        {/* Left brand showcase matching reference Image 2 */}
+        {/* Left neon FinTech brand showcase */}
         <div className="hidden flex-col items-center text-center lg:flex">
-          <Link href="/" className="transition hover:scale-[1.02]">
-            <FinoraLogo size="lg" />
+          <Link href="/" className="transition hover:scale-[1.03]">
+            <FinoraLogo variant="dark" size="lg" />
           </Link>
 
-          <h1 className="mt-7 text-[34px] font-extrabold leading-[1.18] tracking-tight text-[#081C42]">
+          <h1 className="mt-7 text-[36px] font-extrabold leading-[1.15] tracking-tight text-white drop-shadow-[0_4px_20px_rgba(29,116,255,0.35)]">
             Smarter Finance.
             <br />
-            <span className="bg-gradient-to-r from-[#0052CC] via-[#1D74FF] to-[#38BDF8] bg-clip-text text-transparent">
+            <span className="bg-gradient-to-r from-[#E0F2FE] via-[#38BDF8] to-[#60A5FA] bg-clip-text text-transparent">
               Stronger Business.
             </span>
           </h1>
 
-          <div className="mt-6 w-full">
+          <div className="mt-5 w-full">
             <AuthIllustration mode="login" />
           </div>
 
-          <div className="mt-5 flex flex-wrap items-center justify-center gap-2.5">
-            <span className="rounded-full border border-white/80 bg-white/75 px-3.5 py-1 text-[11.5px] font-semibold text-[#0B2A6B] shadow-xs backdrop-blur-sm">
+          <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
+            <span className="inline-flex items-center gap-2 rounded-full border border-sky-400/35 bg-white/[0.08] px-3.5 py-1.5 text-[12px] font-semibold text-white shadow-[0_8px_24px_-8px_rgba(56,189,248,0.35)] backdrop-blur-md">
+              <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[#1D74FF]/35">
+                <SidebarFinanceIcon name="journal" active className="h-3.5 w-3.5" />
+              </span>
               Double-Entry Ledger
             </span>
-            <span className="rounded-full border border-white/80 bg-white/75 px-3.5 py-1 text-[11.5px] font-semibold text-[#0B2A6B] shadow-xs backdrop-blur-sm">
+            <span className="inline-flex items-center gap-2 rounded-full border border-sky-400/35 bg-white/[0.08] px-3.5 py-1.5 text-[12px] font-semibold text-white shadow-[0_8px_24px_-8px_rgba(56,189,248,0.35)] backdrop-blur-md">
+              <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[#1D74FF]/35">
+                <SidebarFinanceIcon name="invoices" active className="h-3.5 w-3.5" />
+              </span>
               GST Tax Invoicing
             </span>
-            <span className="rounded-full border border-white/80 bg-white/75 px-3.5 py-1 text-[11.5px] font-semibold text-[#0B2A6B] shadow-xs backdrop-blur-sm">
+            <span className="inline-flex items-center gap-2 rounded-full border border-sky-400/35 bg-white/[0.08] px-3.5 py-1.5 text-[12px] font-semibold text-white shadow-[0_8px_24px_-8px_rgba(56,189,248,0.35)] backdrop-blur-md">
+              <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[#1D74FF]/35">
+                <SidebarFinanceIcon name="reports" active className="h-3.5 w-3.5" />
+              </span>
               Live Financial Reports
             </span>
           </div>
         </div>
 
-        {/* Floating login card matching reference Image 2 */}
+        {/* Floating luminous login card */}
         <div className="mx-auto w-full max-w-[440px]">
-          <div className="rounded-[28px] border border-white bg-white/95 p-7 shadow-[0_30px_75px_-18px_rgba(8,38,108,0.22)] backdrop-blur-md sm:p-9">
+          <div className="relative overflow-hidden rounded-[28px] border border-sky-200/80 bg-white/95 p-7 shadow-[0_0_55px_-12px_rgba(56,189,248,0.45),0_32px_75px_-20px_rgba(2,12,38,0.75)] backdrop-blur-md sm:p-9">
+            <div className="pointer-events-none absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#0D66F5] via-[#38BDF8] to-[#1D74FF]" />
             <div className="flex justify-center">
               <Link href="/">
                 <FinoraLogo size="sm" />
@@ -250,7 +261,7 @@ export default function LoginPage() {
             </p>
           </div>
 
-          <p className="mt-5 text-center text-[11px] text-slate-500">© 2026 FINORA. All Rights Reserved.</p>
+          <p className="mt-5 text-center text-[11.5px] font-medium text-sky-200/80">© 2026 FINORA. All Rights Reserved.</p>
         </div>
       </div>
     </AuthBackdrop>

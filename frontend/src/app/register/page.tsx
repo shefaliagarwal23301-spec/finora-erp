@@ -23,6 +23,7 @@ import { useAuth } from '@/lib/auth';
 import { ApiError } from '@/lib/api';
 import { AuthBackdrop, AuthIllustration } from '@/components/AuthIllustration';
 import { FinoraLogo } from '@/components/FinoraLogo';
+import { CashBankVaultIcon, SidebarFinanceIcon } from '@/components/FinanceIcons';
 import { Alert, PasswordInput, Spinner } from '@/components/ui';
 
 const PAN = /^[A-Z]{5}[0-9]{4}[A-Z]$/;
@@ -146,27 +147,42 @@ export default function RegisterPage() {
   return (
     <AuthBackdrop>
       <div className="mx-auto grid min-h-screen max-w-7xl items-center gap-10 px-4 py-8 sm:px-8 lg:grid-cols-[0.88fr_1.12fr]">
-        {/* Left brand showcase matching reference Image 1 */}
+        {/* Left neon FinTech brand showcase */}
         <div className="hidden flex-col items-center text-center lg:flex">
-          <Link href="/">
-            <FinoraLogo size="lg" />
+          <Link href="/" className="transition hover:scale-[1.03]">
+            <FinoraLogo variant="dark" size="lg" />
           </Link>
 
-          <h1 className="mt-7 text-[32px] font-extrabold leading-tight tracking-tight text-[#081C42]">
+          <h1 className="mt-7 text-[34px] font-extrabold leading-tight tracking-tight text-white drop-shadow-[0_4px_20px_rgba(29,116,255,0.35)]">
             Grow Your Business
             <br />
-            with <span className="text-[#0066FF]">FINORA</span>
+            with{' '}
+            <span className="bg-gradient-to-r from-[#E0F2FE] via-[#38BDF8] to-[#60A5FA] bg-clip-text text-transparent">
+              FINORA
+            </span>
           </h1>
-          <p className="mt-2 text-base font-medium text-slate-600">Smart. Secure. Scalable.</p>
+          <p className="mt-2 text-base font-medium text-sky-200/90">Smart. Secure. Scalable.</p>
 
           <div className="mt-6 w-full">
             <AuthIllustration mode="register" />
           </div>
+
+          <div className="mt-5 flex flex-wrap items-center justify-center gap-2.5">
+            <span className="inline-flex items-center gap-2 rounded-full border border-sky-400/35 bg-white/[0.08] px-3.5 py-1.5 text-[11.5px] font-semibold text-white backdrop-blur-md">
+              <SidebarFinanceIcon name="accounts" active className="h-3.5 w-3.5" />
+              Auto 14-Account Seed
+            </span>
+            <span className="inline-flex items-center gap-2 rounded-full border border-sky-400/35 bg-white/[0.08] px-3.5 py-1.5 text-[11.5px] font-semibold text-white backdrop-blur-md">
+              <SidebarFinanceIcon name="audit" active className="h-3.5 w-3.5" />
+              Optional GST Ready
+            </span>
+          </div>
         </div>
 
-        {/* Floating white Company Registration card matching reference Image 1 */}
+        {/* Floating white Company Registration card with neon aura */}
         <div className="mx-auto w-full max-w-[660px]">
-          <div className="rounded-3xl border border-blue-100/80 bg-white/95 p-6 shadow-[0_24px_60px_-20px_rgba(10,36,99,0.18)] backdrop-blur sm:p-8">
+          <div className="relative overflow-hidden rounded-3xl border border-sky-200/80 bg-white/95 p-6 shadow-[0_0_55px_-12px_rgba(56,189,248,0.45),0_32px_75px_-20px_rgba(2,12,38,0.75)] backdrop-blur sm:p-8">
+            <div className="pointer-events-none absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#0D66F5] via-[#38BDF8] to-[#1D74FF]" />
             <div className="mb-4 flex items-center justify-between lg:hidden">
               <Link href="/">
                 <FinoraLogo size="sm" showSubtitle={false} align="left" />
@@ -176,11 +192,9 @@ export default function RegisterPage() {
               </Link>
             </div>
 
-            {/* Card Header with Icon Badge & Progress Line */}
+            {/* Card Header with Smart Neon Icon Badge & Progress Line */}
             <div className="flex items-center gap-4">
-              <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-blue-50 text-[#0052CC] ring-1 ring-blue-100">
-                <Building2 className="h-7 w-7" />
-              </div>
+              <CashBankVaultIcon className="h-14 w-14 shrink-0" />
               <div className="hidden h-11 w-px bg-slate-200 sm:block" />
               <div className="min-w-0 flex-1">
                 <h2 className="text-[22px] font-extrabold tracking-tight text-[#081C42]">Company Registration</h2>

@@ -177,30 +177,30 @@ export function SidebarFinanceIcon({
   );
 }
 
-/** Smart 3D-Glass KPI Icon: Total Revenue (Ascending Coin + Neon Spline) */
+/** Smart 3D-Glass KPI Icon: Total Revenue (Dark Neon Plate + Ascending Curve + ₹ Orb) */
 export function RevenueGrowthIcon({ className = 'h-12 w-12' }: { className?: string }) {
   const uid = useId().replace(/:/g, '');
   return (
-    <svg viewBox="0 0 56 56" fill="none" className={className} aria-hidden="true">
+    <svg viewBox="0 0 56 56" fill="none" className={`${className} drop-shadow-[0_8px_18px_rgba(29,116,255,0.34)]`} aria-hidden="true">
       <defs>
         <linearGradient id={`rev-bg-${uid}`} x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stopColor="#EFF6FF" />
-          <stop offset="100%" stopColor="#DBEAFE" />
+          <stop offset="0%" stopColor="#051940" />
+          <stop offset="55%" stopColor="#0B3B93" />
+          <stop offset="100%" stopColor="#1D74FF" />
         </linearGradient>
         <linearGradient id={`rev-stroke-${uid}`} x1="0%" y1="100%" x2="100%" y2="0%">
-          <stop offset="0%" stopColor="#0D47E3" />
-          <stop offset="65%" stopColor="#1D74FF" />
-          <stop offset="100%" stopColor="#0EA5E9" />
+          <stop offset="0%" stopColor="#38BDF8" />
+          <stop offset="100%" stopColor="#BAE6FD" />
         </linearGradient>
       </defs>
-      <rect x="2" y="2" width="52" height="52" rx="16" fill={`url(#rev-bg-${uid})`} stroke="#BFDBFE" strokeWidth="1.2" />
-      <rect x="12" y="31" width="6" height="11" rx="2.2" fill="#93C5FD" />
-      <rect x="21" y="25" width="6" height="17" rx="2.2" fill="#3B82F6" />
+      <rect x="2" y="2" width="52" height="52" rx="16" fill={`url(#rev-bg-${uid})`} stroke="#38BDF8" strokeOpacity="0.45" strokeWidth="1.2" />
+      <rect x="12" y="31" width="6" height="11" rx="2.2" fill="#38BDF8" fillOpacity="0.45" />
+      <rect x="21" y="25" width="6" height="17" rx="2.2" fill="#60A5FA" fillOpacity="0.72" />
       <rect x="30" y="18" width="6" height="24" rx="2.2" fill={`url(#rev-stroke-${uid})`} />
-      <path d="M13 26L23 19L30 22L42 12" stroke="#061C42" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
-      <path d="M36.5 11.5H42.5V17.5" stroke="#0D47E3" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
-      <circle cx="41" cy="36" r="7.5" fill={`url(#rev-stroke-${uid})`} stroke="#FFFFFF" strokeWidth="1.6" />
-      <path d="M38.5 33.5H43.5M38.5 35.8H43.5M40.2 33.5C41.8 33.5 42.3 35.8 40.2 36.2L43 39.2" stroke="#FFFFFF" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M12 26L22.5 18.5L29.5 21.5L42 11.5" stroke="#FFFFFF" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M36.5 11.5H42.5V17.5" stroke="#7DD3FC" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+      <circle cx="41" cy="36" r="8" fill="#0EA5E9" stroke="#FFFFFF" strokeWidth="1.6" />
+      <path d="M38.5 33.5H43.5M38.5 35.8H43.5M40.2 33.5C41.8 33.5 42.3 35.8 40.2 36.2L43 39.2" stroke="#FFFFFF" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   );
 }
@@ -263,30 +263,31 @@ export function OperatingExpenseIcon({ className = 'h-12 w-12' }: { className?: 
   );
 }
 
-/** Smart 3D-Glass KPI Icon: Cash in Bank & Accounts (Digital Liquidity Vault) */
+/** Smart 3D-Glass KPI Icon: Cash in Bank & Accounts (Neon Bank Vault + Cyan Glow) */
 export function CashBankVaultIcon({ className = 'h-12 w-12' }: { className?: string }) {
   const uid = useId().replace(/:/g, '');
   return (
-    <svg viewBox="0 0 56 56" fill="none" className={className} aria-hidden="true">
+    <svg viewBox="0 0 56 56" fill="none" className={`${className} drop-shadow-[0_8px_18px_rgba(14,165,233,0.34)]`} aria-hidden="true">
       <defs>
         <linearGradient id={`cash-bg-${uid}`} x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stopColor="#EFF6FF" />
-          <stop offset="100%" stopColor="#E0F2FE" />
-        </linearGradient>
-        <linearGradient id={`cash-fill-${uid}`} x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stopColor="#0D47E3" />
+          <stop offset="0%" stopColor="#072255" />
+          <stop offset="55%" stopColor="#0D47E3" />
           <stop offset="100%" stopColor="#0EA5E9" />
         </linearGradient>
+        <linearGradient id={`cash-fill-${uid}`} x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stopColor="#FFFFFF" />
+          <stop offset="100%" stopColor="#BAE6FD" />
+        </linearGradient>
       </defs>
-      <rect x="2" y="2" width="52" height="52" rx="16" fill={`url(#cash-bg-${uid})`} stroke="#BAE6FD" strokeWidth="1.2" />
+      <rect x="2" y="2" width="52" height="52" rx="16" fill={`url(#cash-bg-${uid})`} stroke="#7DD3FC" strokeOpacity="0.45" strokeWidth="1.2" />
       <path d="M28 11L43 18.5H13L28 11Z" fill={`url(#cash-fill-${uid})`} />
-      <rect x="13" y="20.5" width="30" height="3" rx="1.5" fill="#061C42" opacity="0.85" />
-      <rect x="16" y="25" width="4.5" height="12" rx="1.5" fill="#3B82F6" />
-      <rect x="25.75" y="25" width="4.5" height="12" rx="1.5" fill="#0D47E3" />
-      <rect x="35.5" y="25" width="4.5" height="12" rx="1.5" fill="#38BDF8" />
-      <rect x="12" y="38.5" width="32" height="4.5" rx="2" fill="#061C42" />
-      <circle cx="41.5" cy="14.5" r="5" fill="#0EA5E9" stroke="#FFFFFF" strokeWidth="1.5" />
-      <path d="M39.8 14.5L41 15.7L43.5 13.2" stroke="#FFFFFF" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+      <rect x="13" y="20.5" width="30" height="3" rx="1.5" fill="#7DD3FC" />
+      <rect x="16" y="25" width="4.5" height="12" rx="1.5" fill="#FFFFFF" fillOpacity="0.88" />
+      <rect x="25.75" y="25" width="4.5" height="12" rx="1.5" fill="#BAE6FD" />
+      <rect x="35.5" y="25" width="4.5" height="12" rx="1.5" fill="#7DD3FC" />
+      <rect x="12" y="38.5" width="32" height="4.5" rx="2" fill="#FFFFFF" />
+      <circle cx="41.5" cy="14.5" r="5.5" fill="#38BDF8" stroke="#FFFFFF" strokeWidth="1.6" />
+      <path d="M39.5 14.5L40.9 15.9L43.7 13.1" stroke="#FFFFFF" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   );
 }

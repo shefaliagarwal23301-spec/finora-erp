@@ -18,23 +18,23 @@ export function FinoraMark({ className = 'h-11 w-11' }: { className?: string }) 
   return (
     <svg
       viewBox="0 0 64 64"
-      className={`${className} drop-shadow-[0_6px_16px_rgba(39,133,255,0.45)]`}
+      className={`${className} drop-shadow-[0_8px_22px_rgba(56,189,248,0.58)]`}
       aria-hidden="true"
     >
       <defs>
         <linearGradient id={g1} x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stopColor="#BAE6FD" />
-          <stop offset="42%" stopColor="#38BDF8" />
-          <stop offset="100%" stopColor="#0066FF" />
+          <stop offset="0%" stopColor="#E0F2FE" />
+          <stop offset="35%" stopColor="#38BDF8" />
+          <stop offset="100%" stopColor="#0D66F5" />
         </linearGradient>
         <linearGradient id={g2} x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stopColor="#1D74FF" />
-          <stop offset="60%" stopColor="#0052CC" />
-          <stop offset="100%" stopColor="#0A2E7A" />
+          <stop offset="0%" stopColor="#38BDF8" />
+          <stop offset="48%" stopColor="#1D74FF" />
+          <stop offset="100%" stopColor="#0044B8" />
         </linearGradient>
         <linearGradient id={gShine} x1="0%" y1="0%" x2="100%" y2="65%">
-          <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.65" />
-          <stop offset="55%" stopColor="#FFFFFF" stopOpacity="0.12" />
+          <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.82" />
+          <stop offset="55%" stopColor="#FFFFFF" stopOpacity="0.16" />
           <stop offset="100%" stopColor="#FFFFFF" stopOpacity="0" />
         </linearGradient>
       </defs>
