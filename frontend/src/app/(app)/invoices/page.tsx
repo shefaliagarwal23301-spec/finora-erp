@@ -10,6 +10,7 @@ import { useAuth } from '@/lib/auth';
 import { formatAmount, formatDate } from '@/lib/format';
 import { EmptyState, ErrorState, PageHeader, StatusPill, TableSkeleton } from '@/components/ui';
 import { Can } from '@/components/Can';
+import { SidebarFinanceIcon } from '@/components/FinanceIcons';
 
 interface InvoiceRow {
   id: string;
@@ -51,6 +52,7 @@ export default function InvoicesPage() {
       <PageHeader
         title="Invoices"
         subtitle="Sales invoices and purchase bills. GST is calculated on the server from each line rate."
+        icon={<SidebarFinanceIcon name="invoices" active className="h-6 w-6" />}
         actions={
           <Can module="invoices" action="create">
             <Link href="/invoices/new" className="btn-primary"><Plus className="h-4 w-4" /> New invoice</Link>

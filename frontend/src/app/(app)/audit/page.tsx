@@ -7,6 +7,7 @@ import { useAuth } from '@/lib/auth';
 import { formatDate } from '@/lib/format';
 import type { AuditLog } from '@/lib/types';
 import { EmptyState, ErrorState, PageHeader, TableSkeleton } from '@/components/ui';
+import { SidebarFinanceIcon } from '@/components/FinanceIcons';
 
 const ACTION_STYLE: Record<string, string> = {
   create: 'bg-blue-50 text-blue-700 border-blue-200',
@@ -31,6 +32,7 @@ export default function AuditPage() {
       <PageHeader
         title="Audit Trail"
         subtitle="Every create, post and reversal on a financial record is logged and cannot be edited."
+        icon={<SidebarFinanceIcon name="audit" active className="h-6 w-6" />}
       />
 
       <div className="card overflow-hidden">

@@ -8,6 +8,7 @@ import { useAuth } from '@/lib/auth';
 import { formatAmount, formatDate } from '@/lib/format';
 import type { Account } from '@/lib/types';
 import { EmptyState, ErrorState, PageHeader, Spinner, TableSkeleton } from '@/components/ui';
+import { SidebarFinanceIcon } from '@/components/FinanceIcons';
 
 interface LedgerLine {
   entryId: string;
@@ -73,6 +74,7 @@ export default function LedgerPage() {
     <div className="space-y-5">
       <PageHeader
         title="General Ledger"
+        icon={<SidebarFinanceIcon name="ledger" active className="h-6 w-6" />}
         subtitle="Posted lines for one account, with a running balance. Exports follow the ledger exactly."
       />
 

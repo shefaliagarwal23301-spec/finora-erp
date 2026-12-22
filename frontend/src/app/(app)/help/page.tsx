@@ -11,6 +11,7 @@ import {
   ShieldCheck,
 } from 'lucide-react';
 import { PageHeader } from '@/components/ui';
+import { SidebarFinanceIcon } from '@/components/FinanceIcons';
 
 const GUIDES = [
   {
@@ -53,6 +54,7 @@ export default function HelpSupportPage() {
       <PageHeader
         title="Help & Support"
         subtitle="Quick workflows, keyboard shortcuts, and workspace guidance for FINORA Financial Management ERP."
+        icon={<SidebarFinanceIcon name="help" active className="h-6 w-6" />}
       />
 
       <div className="grid gap-4 sm:grid-cols-2">

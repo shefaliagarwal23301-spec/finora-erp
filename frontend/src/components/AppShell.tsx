@@ -4,24 +4,13 @@ import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import {
-  ArrowLeftRight,
-  BarChart3,
   Bell,
-  BookOpen,
   Camera,
   ChevronDown,
   ChevronRight,
-  FileSpreadsheet,
-  Headphones,
-  Home,
-  Layers,
   LogOut,
   Menu,
-  NotebookPen,
-  Receipt,
   Search,
-  Settings,
-  ShieldCheck,
   UserCircle2,
   X,
 } from 'lucide-react';
@@ -29,25 +18,39 @@ import { useAuth } from '@/lib/auth';
 import { apiFetch } from '@/lib/api';
 import { AuditLog } from '@/lib/types';
 import { FinoraLogo } from '@/components/FinoraLogo';
+import { SidebarFinanceIcon } from '@/components/FinanceIcons';
+
+type SidebarNavIconName =
+  | 'dashboard'
+  | 'accounting'
+  | 'journal'
+  | 'accounts'
+  | 'ledger'
+  | 'transactions'
+  | 'reports'
+  | 'invoices'
+  | 'audit'
+  | 'settings'
+  | 'help';
 
 interface NavChild {
   label: string;
   href: string;
-  icon: React.ComponentType<{ className?: string }>;
+  iconName: SidebarNavIconName;
   matchPrefixes?: string[];
 }
 
 const ACCOUNTING_ITEMS: NavChild[] = [
-  { label: 'Journal Entries', href: '/journal', icon: NotebookPen, matchPrefixes: ['/journal'] },
-  { label: 'Chart of Accounts', href: '/accounts', icon: Layers },
-  { label: 'General Ledger', href: '/ledger', icon: BookOpen },
-  { label: 'Transactions', href: '/transactions', icon: ArrowLeftRight },
+  { label: 'Journal Entries', href: '/journal', iconName: 'journal', matchPrefixes: ['/journal'] },
+  { label: 'Chart of Accounts', href: '/accounts', iconName: 'accounts' },
+  { label: 'General Ledger', href: '/ledger', iconName: 'ledger' },
+  { label: 'Transactions', href: '/transactions', iconName: 'transactions' },
 ];
 
 const REPORT_ITEMS: NavChild[] = [
-  { label: 'Reports Hub', href: '/reports', icon: FileSpreadsheet, matchPrefixes: ['/reports'] },
-  { label: 'Invoices', href: '/invoices', icon: Receipt, matchPrefixes: ['/invoices'] },
-  { label: 'Audit Trail', href: '/audit', icon: ShieldCheck },
+  { label: 'Reports Hub', href: '/reports', iconName: 'reports', matchPrefixes: ['/reports'] },
+  { label: 'Invoices', href: '/invoices', iconName: 'invoices', matchPrefixes: ['/invoices'] },
+  { label: 'Audit Trail', href: '/audit', iconName: 'audit' },
 ];
 
 const QUICK_SEARCH_LINKS = [
@@ -185,26 +188,41 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const notifCount = notifs.length > 0 ? Math.min(notifs.length, 9) : 0;
 
   const sidebarContent = (
-    <div className="flex h-full flex-col bg-[#061C42] text-white select-none">
+    <div className="relative flex h-full flex-col overflow-hidden bg-gradient-to-b from-[#041434] via-[#061C42] to-[#08265B] text-white select-none">
+      {/* Subtle neon ambient glow behind logo */}
+      <div className="pointer-events-none absolute -top-16 left-1/2 h-44 w-44 -translate-x-1/2 rounded-full bg-[#1D74FF]/25 blur-3xl" />
+
       {/* Top FINORA Brand Mark */}
-      <div className="flex flex-col items-center px-5 pt-6 pb-5">
-        <Link href="/dashboard" className="transition hover:opacity-95">
+      <div className="relative flex flex-col items-center px-5 pt-6 pb-5">
+        <Link href="/dashboard" className="transition hover:scale-[1.03]">
           <FinoraLogo variant="dark" size="sm" showSubtitle={false} />
         </Link>
+        <span className="mt-2.5 inline-flex items-center gap-1.5 rounded-full border border-sky-400/25 bg-white/[0.06] px-2.5 py-0.5 text-[10px] font-semibold tracking-wider text-sky-200">
+          <span className="h-1.5 w-1.5 rounded-full bg-sky-400 shadow-[0_0_8px_#38BDF8]" />
+          SMART CLOUD ERP
+        </span>
       </div>
 
-      {/* Navigation Links matching reference sidebar */}
-      <nav className="flex-1 overflow-y-auto px-3.5 py-2 space-y-1.5">
+      {/* Navigation Links with Smart Duotone Finance Icons */}
+      <nav className="relative flex-1 overflow-y-auto px-3.5 py-1.5 space-y-1.5">
         {/* Dashboard */}
         <Link
           href="/dashboard"
-          className={`flex items-center gap-3 rounded-xl px-4 py-2.5 text-[13.5px] font-semibold transition ${
+          className={`group flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-[13.5px] font-semibold transition ${
             matchesPath(pathname, '/dashboard')
-              ? 'bg-gradient-to-r from-[#0F52EB] to-[#1D74FF] text-white shadow-[0_8px_20px_-4px_rgba(29,116,255,0.55)]'
-              : 'text-[#C6D5EC] hover:bg-white/10 hover:text-white'
+              ? 'bg-gradient-to-r from-[#0F52EB] via-[#1D74FF] to-[#2B8CFF] text-white shadow-[0_10px_24px_-6px_rgba(29,116,255,0.65)]'
+              : 'text-[#C6D5EC] hover:bg-white/[0.08] hover:text-white'
           }`}
         >
-          <Home className="h-[18px] w-[18px] shrink-0" />
+          <span
+            className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg transition ${
+              matchesPath(pathname, '/dashboard')
+                ? 'bg-white/20'
+                : 'bg-white/[0.06] group-hover:bg-white/10'
+            }`}
+          >
+            <SidebarFinanceIcon name="dashboard" active={matchesPath(pathname, '/dashboard')} className="h-[17px] w-[17px]" />
+          </span>
           <span>Dashboard</span>
         </Link>
 
@@ -213,10 +231,12 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           <button
             type="button"
             onClick={() => setAccountingOpen((v) => !v)}
-            className="flex w-full items-center justify-between rounded-xl px-4 py-2.5 text-[13.5px] font-semibold text-[#D6E3F7] transition hover:bg-white/10 hover:text-white"
+            className="group flex w-full items-center justify-between rounded-xl px-3.5 py-2.5 text-[13.5px] font-semibold text-[#D6E3F7] transition hover:bg-white/[0.08] hover:text-white"
           >
             <span className="flex items-center gap-3">
-              <Layers className="h-[18px] w-[18px] shrink-0 text-[#9AB6E5]" />
+              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-white/[0.06] group-hover:bg-white/10">
+                <SidebarFinanceIcon name="accounting" className="h-[17px] w-[17px]" />
+              </span>
               <span>Accounting</span>
             </span>
             {accountingOpen ? (
@@ -226,21 +246,20 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             )}
           </button>
           {accountingOpen && (
-            <div className="mt-1 space-y-0.5 pl-3">
+            <div className="mt-1 space-y-0.5 border-l border-white/10 ml-6 pl-2.5">
               {ACCOUNTING_ITEMS.map((item) => {
-                const Icon = item.icon;
                 const active = matchesPath(pathname, item.href, item.matchPrefixes);
                 return (
                   <Link
                     key={item.href}
                     href={item.href}
-                    className={`flex items-center gap-3 rounded-xl px-3.5 py-2 text-[13px] font-medium transition ${
+                    className={`flex items-center gap-2.5 rounded-xl px-3 py-2 text-[13px] font-medium transition ${
                       active
-                        ? 'bg-white/15 font-semibold text-white'
-                        : 'text-[#B9CBE8] hover:bg-white/10 hover:text-white'
+                        ? 'bg-gradient-to-r from-[#0F52EB]/90 to-[#1D74FF]/80 font-semibold text-white shadow-[0_6px_16px_-6px_rgba(29,116,255,0.55)]'
+                        : 'text-[#B9CBE8] hover:bg-white/[0.08] hover:text-white'
                     }`}
                   >
-                    <Icon className="h-4 w-4 shrink-0 text-[#92B4EE]" />
+                    <SidebarFinanceIcon name={item.iconName} active={active} className="h-[16px] w-[16px] shrink-0" />
                     <span>{item.label}</span>
                   </Link>
                 );
@@ -254,14 +273,16 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           <button
             type="button"
             onClick={() => setReportsOpen((v) => !v)}
-            className={`flex w-full items-center justify-between rounded-xl px-4 py-2.5 text-[13.5px] font-semibold transition ${
+            className={`group flex w-full items-center justify-between rounded-xl px-3.5 py-2.5 text-[13.5px] font-semibold transition ${
               ['/reports', '/invoices', '/audit'].some((p) => pathname.startsWith(p))
-                ? 'bg-white/10 text-white'
-                : 'text-[#D6E3F7] hover:bg-white/10 hover:text-white'
+                ? 'bg-white/[0.09] text-white'
+                : 'text-[#D6E3F7] hover:bg-white/[0.08] hover:text-white'
             }`}
           >
             <span className="flex items-center gap-3">
-              <BarChart3 className="h-[18px] w-[18px] shrink-0 text-[#9AB6E5]" />
+              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-white/[0.06] group-hover:bg-white/10">
+                <SidebarFinanceIcon name="reports" className="h-[17px] w-[17px]" />
+              </span>
               <span>Reports</span>
             </span>
             {reportsOpen ? (
@@ -271,21 +292,20 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             )}
           </button>
           {reportsOpen && (
-            <div className="mt-1 space-y-0.5 pl-3">
+            <div className="mt-1 space-y-0.5 border-l border-white/10 ml-6 pl-2.5">
               {REPORT_ITEMS.map((item) => {
-                const Icon = item.icon;
                 const active = matchesPath(pathname, item.href, item.matchPrefixes);
                 return (
                   <Link
                     key={item.href}
                     href={item.href}
-                    className={`flex items-center gap-3 rounded-xl px-3.5 py-2 text-[13px] font-medium transition ${
+                    className={`flex items-center gap-2.5 rounded-xl px-3 py-2 text-[13px] font-medium transition ${
                       active
-                        ? 'bg-white/15 font-semibold text-white'
-                        : 'text-[#B9CBE8] hover:bg-white/10 hover:text-white'
+                        ? 'bg-gradient-to-r from-[#0F52EB]/90 to-[#1D74FF]/80 font-semibold text-white shadow-[0_6px_16px_-6px_rgba(29,116,255,0.55)]'
+                        : 'text-[#B9CBE8] hover:bg-white/[0.08] hover:text-white'
                     }`}
                   >
-                    <Icon className="h-4 w-4 shrink-0 text-[#92B4EE]" />
+                    <SidebarFinanceIcon name={item.iconName} active={active} className="h-[16px] w-[16px] shrink-0" />
                     <span>{item.label}</span>
                   </Link>
                 );
@@ -297,40 +317,58 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         {/* Settings */}
         <Link
           href="/settings/company"
-          className={`flex items-center gap-3 rounded-xl px-4 py-2.5 text-[13.5px] font-semibold transition ${
+          className={`group flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-[13.5px] font-semibold transition ${
             pathname.startsWith('/settings')
-              ? 'bg-gradient-to-r from-[#0F52EB] to-[#1D74FF] text-white shadow-[0_8px_20px_-4px_rgba(29,116,255,0.55)]'
-              : 'text-[#D6E3F7] hover:bg-white/10 hover:text-white'
+              ? 'bg-gradient-to-r from-[#0F52EB] via-[#1D74FF] to-[#2B8CFF] text-white shadow-[0_10px_24px_-6px_rgba(29,116,255,0.65)]'
+              : 'text-[#D6E3F7] hover:bg-white/[0.08] hover:text-white'
           }`}
         >
-          <Settings className="h-[18px] w-[18px] shrink-0 text-[#9AB6E5]" />
+          <span
+            className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg transition ${
+              pathname.startsWith('/settings')
+                ? 'bg-white/20'
+                : 'bg-white/[0.06] group-hover:bg-white/10'
+            }`}
+          >
+            <SidebarFinanceIcon name="settings" active={pathname.startsWith('/settings')} className="h-[17px] w-[17px]" />
+          </span>
           <span>Settings</span>
         </Link>
 
         {/* Help & Support */}
         <Link
           href="/help"
-          className={`flex items-center gap-3 rounded-xl px-4 py-2.5 text-[13.5px] font-semibold transition ${
+          className={`group flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-[13.5px] font-semibold transition ${
             pathname.startsWith('/help')
-              ? 'bg-gradient-to-r from-[#0F52EB] to-[#1D74FF] text-white shadow-[0_8px_20px_-4px_rgba(29,116,255,0.55)]'
-              : 'text-[#D6E3F7] hover:bg-white/10 hover:text-white'
+              ? 'bg-gradient-to-r from-[#0F52EB] via-[#1D74FF] to-[#2B8CFF] text-white shadow-[0_10px_24px_-6px_rgba(29,116,255,0.65)]'
+              : 'text-[#D6E3F7] hover:bg-white/[0.08] hover:text-white'
           }`}
         >
-          <Headphones className="h-[18px] w-[18px] shrink-0 text-[#9AB6E5]" />
+          <span
+            className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg transition ${
+              pathname.startsWith('/help')
+                ? 'bg-white/20'
+                : 'bg-white/[0.06] group-hover:bg-white/10'
+            }`}
+          >
+            <SidebarFinanceIcon name="help" active={pathname.startsWith('/help')} className="h-[17px] w-[17px]" />
+          </span>
           <span>Help &amp; Support</span>
         </Link>
       </nav>
 
       {/* Bottom ERP Tagline matching reference */}
-      <div className="border-t border-white/10 px-5 py-5 text-center">
-        <p className="text-[12px] font-semibold tracking-wide text-white/90">
-          Financial Management ERP
-        </p>
-        <p className="mt-1 text-[11px] italic text-white/60 leading-snug">
-          Smarter Finance.
-          <br />
-          Stronger Business.
-        </p>
+      <div className="relative p-3.5">
+        <div className="rounded-2xl border border-white/10 bg-white/[0.05] px-4 py-3.5 text-center backdrop-blur-sm">
+          <p className="text-[11.5px] font-bold tracking-wide text-white/95">
+            Financial Management ERP
+          </p>
+          <p className="mt-1 text-[11px] italic text-sky-200/75 leading-snug">
+            Smarter Finance.
+            <br />
+            Stronger Business.
+          </p>
+        </div>
       </div>
     </div>
   );
@@ -363,7 +401,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       {/* Main Content Area */}
       <div className="flex min-h-screen flex-col lg:pl-[232px]">
         {/* Top Bar with Search, Notifications, and Profile Picture */}
-        <header className="sticky top-0 z-20 border-b border-[#E1ECFC] bg-gradient-to-r from-white via-[#F6FAFF] to-[#EAF3FF] backdrop-blur-md">
+        <header className="sticky top-0 z-20 border-b border-[#DCE8FA] bg-white/85 backdrop-blur-xl shadow-[0_4px_20px_-14px_rgba(13,71,227,0.18)]">
           <div className="mx-auto flex h-[68px] max-w-[1440px] items-center justify-between gap-4 px-4 sm:px-7">
             <div className="flex flex-1 items-center gap-3">
               <button
@@ -376,8 +414,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               </button>
 
               {/* Search Bar */}
-              <div ref={searchBoxRef} className="relative w-full max-w-[400px]">
-                <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[#64748B]" />
+              <div ref={searchBoxRef} className="relative w-full max-w-[420px]">
+                <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[#0D47E3]/70" />
                 <input
                   ref={searchInputRef}
                   type="text"
@@ -387,9 +425,12 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                     setSearchQuery(e.target.value);
                     setSearchOpen(true);
                   }}
-                  placeholder="Search anything... (Ctrl + K)"
-                  className="h-10 w-full rounded-full border border-[#DCE8FA] bg-[#F1F6FE] pl-10 pr-4 text-[13px] text-[#0B1E47] placeholder:text-[#64748B] outline-none transition focus:border-[#2785FF] focus:bg-white focus:ring-4 focus:ring-[#1E6BFF]/10"
+                  placeholder="Search ledgers, invoices, reports..."
+                  className="h-10 w-full rounded-full border border-[#DCE8FA] bg-[#F3F8FF] pl-10 pr-20 text-[13px] text-[#0B1E47] placeholder:text-[#64748B] outline-none transition focus:border-[#1D74FF] focus:bg-white focus:ring-4 focus:ring-[#1D74FF]/10"
                 />
+                <span className="pointer-events-none absolute right-3 top-1/2 hidden -translate-y-1/2 rounded-full border border-[#DCE8FA] bg-white px-2 py-0.5 text-[10.5px] font-bold text-[#526583] sm:inline-block">
+                  Ctrl + K
+                </span>
 
                 {searchOpen && (
                   <div className="absolute left-0 right-0 top-12 z-40 overflow-hidden rounded-2xl border border-[#DCE8FA] bg-white shadow-xl">

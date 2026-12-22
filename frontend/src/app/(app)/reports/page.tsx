@@ -7,6 +7,7 @@ import { apiFetch, downloadFile } from '@/lib/api';
 import { useAuth } from '@/lib/auth';
 import { Alert, EmptyState, ErrorState, PageHeader, TableSkeleton } from '@/components/ui';
 import { Can } from '@/components/Can';
+import { SidebarFinanceIcon } from '@/components/FinanceIcons';
 import type { Account } from '@/lib/types';
 
 const REPORTS = [
@@ -80,6 +81,7 @@ export default function ReportsPage() {
       <PageHeader
         title="Reports Hub"
         subtitle="Real-time financial statements and MIS reports calculated directly from posted ledger lines."
+        icon={<SidebarFinanceIcon name="reports" active className="h-6 w-6" />}
         actions={
           <Can module="reports" action="export">
             <button onClick={() => onExport('pdf')} className="btn-ghost">

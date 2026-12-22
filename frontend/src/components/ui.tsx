@@ -61,16 +61,25 @@ export function PageHeader({
   title,
   subtitle,
   actions,
+  icon,
 }: {
   title: string;
   subtitle?: string;
   actions?: ReactNode;
+  icon?: ReactNode;
 }) {
   return (
-    <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-      <div>
-        <h1 className="text-[22px] font-bold tracking-tight text-navy">{title}</h1>
-        {subtitle && <p className="mt-1 text-sm text-ink-muted">{subtitle}</p>}
+    <div className="flex flex-col gap-3 rounded-2xl border border-[#DCE8FA]/80 bg-white/80 px-5 py-4 backdrop-blur-sm shadow-[0_4px_18px_-10px_rgba(13,71,227,0.12)] sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex items-start gap-3.5">
+        {icon && (
+          <div className="mt-0.5 flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-[#061C42] via-[#0B3C94] to-[#1D74FF] shadow-[0_8px_18px_-6px_rgba(13,71,227,0.45)]">
+            {icon}
+          </div>
+        )}
+        <div>
+          <h1 className="text-[22px] font-extrabold tracking-tight text-[#081C44]">{title}</h1>
+          {subtitle && <p className="mt-0.5 text-[13px] font-medium text-[#526583]">{subtitle}</p>}
+        </div>
       </div>
       {actions && <div className="flex flex-wrap items-center gap-2">{actions}</div>}
     </div>

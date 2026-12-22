@@ -10,6 +10,7 @@ import { useAuth } from '@/lib/auth';
 import { formatAmount, formatDate } from '@/lib/format';
 import { Alert, EmptyState, ErrorState, PageHeader, StatusPill, TableSkeleton } from '@/components/ui';
 import { Can } from '@/components/Can';
+import { SidebarFinanceIcon } from '@/components/FinanceIcons';
 
 interface TransactionRow {
   id: string;
@@ -65,6 +66,7 @@ export default function TransactionsPage() {
       <PageHeader
         title="Transactions"
         subtitle="Posted financial activity across journal entries, invoices, payments, expenses and transfers."
+        icon={<SidebarFinanceIcon name="transactions" active className="h-6 w-6" />}
         actions={
           <Can module="reports" action="export">
             <button onClick={() => onExport('csv')} className="btn-ghost">

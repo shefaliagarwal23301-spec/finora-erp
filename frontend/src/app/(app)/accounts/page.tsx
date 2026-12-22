@@ -6,6 +6,7 @@ import { useAuth } from '@/lib/auth';
 import { formatMoney } from '@/lib/format';
 import type { Account } from '@/lib/types';
 import { DemoBadge, EmptyState, ErrorState, PageHeader, TableSkeleton } from '@/components/ui';
+import { SidebarFinanceIcon } from '@/components/FinanceIcons';
 
 const TYPE_LABEL: Record<string, string> = {
   asset: 'Assets',
@@ -33,6 +34,7 @@ export default function AccountsPage() {
       <PageHeader
         title="Chart of Accounts"
         subtitle="Every account is company-scoped. Balances are posted ledger movement, debit minus credit."
+        icon={<SidebarFinanceIcon name="accounts" active className="h-6 w-6" />}
         actions={me?.company.isDemo ? <DemoBadge /> : undefined}
       />
 

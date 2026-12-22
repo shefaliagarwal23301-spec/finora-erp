@@ -10,6 +10,7 @@ import { useAuth } from '@/lib/auth';
 import { formatDate, formatMoney } from '@/lib/format';
 import type { JournalEntrySummary } from '@/lib/types';
 import { EmptyState, ErrorState, PageHeader, StatusPill, TableSkeleton } from '@/components/ui';
+import { SidebarFinanceIcon } from '@/components/FinanceIcons';
 
 interface JournalList {
   data: JournalEntrySummary[];
@@ -62,6 +63,7 @@ function JournalListPage() {
       <PageHeader
         title="Journal Entries"
         subtitle="Double-entry ledger. Posted entries are immutable; corrections use reversals."
+        icon={<SidebarFinanceIcon name="journal" active className="h-6 w-6" />}
         actions={
           canWrite && (
             <Link href="/journal/new" className="btn-primary">
