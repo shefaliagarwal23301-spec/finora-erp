@@ -2,10 +2,10 @@
 
 import { useId } from 'react';
 
-export function AuthBackdrop({ children }: { children: React.ReactNode }) {
+export function AuthBackdrop({ children, className = '' }: { children: React.ReactNode; className?: string }) {
   const uid = useId().replace(/:/g, '');
   return (
-    <div className="relative min-h-screen overflow-hidden bg-gradient-to-br from-[#030E29] via-[#061C48] to-[#0A2D6E] text-white">
+    <div className={`relative min-h-screen overflow-x-hidden bg-gradient-to-br from-[#030E29] via-[#061C48] to-[#0A2D6E] text-white ${className}`.trim()}>
       {/* Subtle architectural fintech grid */}
       <div
         className="pointer-events-none absolute inset-0 opacity-[0.12]"
