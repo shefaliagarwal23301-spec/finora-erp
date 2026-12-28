@@ -10,7 +10,7 @@ import { ArrowRight, Building2, Phone, Sparkles, X } from 'lucide-react';
 import { apiFetch } from '@/lib/api';
 import { demoMode, supabaseConfigured, useAuth } from '@/lib/auth';
 import { AuthBackdrop, AuthIllustration } from '@/components/AuthIllustration';
-import { FinoraLogo, FinoraMark } from '@/components/FinoraLogo';
+import { FinoraLogo } from '@/components/FinoraLogo';
 import { SidebarFinanceIcon } from '@/components/FinanceIcons';
 import { Alert, PasswordInput, Spinner } from '@/components/ui';
 
@@ -178,38 +178,26 @@ export default function LoginPage() {
           <main className="relative overflow-hidden rounded-[22px] border border-sky-200/80 bg-white px-5 py-4 shadow-[0_24px_60px_-20px_rgba(2,12,38,0.68)] sm:px-7 sm:py-5">
             <div className="pointer-events-none absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-[#0D66F5] via-[#38BDF8] to-[#1D74FF]" />
 
-            {/* Top Compact FINORA Lockup + Optional Active Session Pill */}
-            <div className="flex items-center justify-between gap-2">
-              <Link href="/" className="inline-flex items-center gap-2 group">
-                <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#CFE2FF] bg-[#F3F8FF] transition group-hover:scale-105">
-                  <FinoraMark className="h-5 w-5" />
-                </span>
-                <div className="leading-none">
-                  <div className="flex items-start">
-                    <span className="text-[15px] font-black tracking-[0.14em] text-[#061C42]">FINORA</span>
-                    <span className="ml-0.5 text-[8px] font-extrabold text-[#0D47E3]">™</span>
-                  </div>
-                  <p className="mt-0.5 text-[9.5px] font-semibold tracking-wide text-slate-500">
-                    Financial Management ERP
-                  </p>
-                </div>
+            {/* Centered FINORA Logo + Centered Heading */}
+            <div className="flex flex-col items-center text-center">
+              <Link href="/" className="inline-flex transition hover:scale-[1.03]">
+                <FinoraLogo size="sm" showSubtitle={false} />
               </Link>
+
+              <h2 className="mt-2.5 text-[20px] font-bold tracking-tight text-[#081C42]">
+                Login to Your Account
+              </h2>
 
               {ready && me && (
                 <Link
                   href={me.company.onboardingStatus === 'completed' ? '/dashboard' : '/onboarding'}
-                  className="inline-flex items-center gap-1 rounded-full border border-[#BFD8FF] bg-[#F3F8FF] px-2.5 py-1 text-[10.5px] font-bold text-[#0D47E3] transition hover:border-[#0D47E3] hover:bg-[#EAF2FF]"
+                  className="mt-2 inline-flex items-center gap-1.5 rounded-full border border-[#BFD8FF] bg-[#F3F8FF] px-3 py-1 text-[11px] font-bold text-[#0D47E3] transition hover:border-[#0D47E3] hover:bg-[#EAF2FF]"
                 >
-                  <span className="max-w-[125px] truncate">{me.company.name}</span>
+                  <span className="max-w-[180px] truncate">Continue as {me.company.name}</span>
                   <ArrowRight className="h-3 w-3 shrink-0" />
                 </Link>
               )}
             </div>
-
-            {/* Heading */}
-            <h2 className="mt-3 text-[20px] font-bold tracking-tight text-[#081C42]">
-              Login to Your Account
-            </h2>
 
             {/* Form */}
             <form onSubmit={handleSubmit(onSubmit)} className="mt-3 space-y-2.5" noValidate>
