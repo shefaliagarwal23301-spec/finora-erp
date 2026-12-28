@@ -329,6 +329,44 @@ authRouter.get('/dev-accounts', async (_req, res, next) => {
   }
 });
 
+/** Resolve an email, 10-digit phone number, username, or user ID into the primary account email. */
+authRouter.post('/resolve-identifier', authLimiter, async (req, res, next) => {
+  try {
+    const { identifier } = z.object({ identifier: z.string().trim().min(2, 'Enter email, phone, or username') }).parse(req.body ?? {});
+    const clean = identifier.trim();
+    if (clean.includes('@')) {
+      res.json({ data: { email: clean.toLowerCase() } });
+      return;
+    }
+
+    const digits = clean.replace(/\D/g, '').slice(-10);
+    const { rows } = await pool.query(
+      `select m.email
+         from company_members m
+         left join profiles p on p.user_id = m.user_id
+         left join companies c on c.id = m.company_id
+        where m.status = 'active'
+          and (
+            lower(m.full_name) = lower($1)
+            or lower(c.name) = lower($1)
+            or m.user_id::text = $1
+            or ($2 <> '' and length($2) = 10 and right(regexp_replace(coalesce(p.mobile, c.mobile, ''), '\\D', '', 'g'), 10) = $2)
+          )
+        order by m.created_at asc
+        limit 1`,
+      [clean, digits],
+    );
+
+    if (rows.length === 0) {
+      throw new HttpError(404, 'not_found', 'No account found for that email, phone number, or username.');
+    }
+
+    res.json({ data: { email: rows[0].email } });
+  } catch (error) {
+    next(error);
+  }
+});
+
 /** DEV ONLY. Issues a token for a seeded user so the app runs without a Supabase project. */
 authRouter.post('/dev-login', async (req, res, next) => {
   try {

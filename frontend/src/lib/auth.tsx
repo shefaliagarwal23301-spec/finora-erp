@@ -48,7 +48,8 @@ interface AuthState {
   token: string | null;
   me: Me | null;
   error: string | null;
-  signIn(email: string, password: string): Promise<void>;
+  signIn(identifier: string, password: string, remember?: boolean): Promise<void>;
+  signInWithOAuth(provider: 'google' | 'apple' | 'facebook'): Promise<void>;
   demoSignIn(email?: string): Promise<void>;
   registerCompany(input: RegisterInput): Promise<RegisterResult>;
   signOut(): void;
@@ -80,12 +81,13 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     bootstrapped.current = true;
 
     async function restore() {
-      const saved = window.localStorage.getItem(TOKEN_KEY);
+      const saved = window.localStorage.getItem(TOKEN_KEY) || window.sessionStorage.getItem(TOKEN_KEY);
       if (saved) {
         try {
           await loadMe(saved);
         } catch {
           window.localStorage.removeItem(TOKEN_KEY);
+          window.sessionStorage.removeItem(TOKEN_KEY);
         }
       }
 
@@ -103,6 +105,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         client.auth.onAuthStateChange(async (event, session) => {
           if (event === 'SIGNED_OUT') {
             window.localStorage.removeItem(TOKEN_KEY);
+            window.sessionStorage.removeItem(TOKEN_KEY);
             setToken(null);
             setMe(null);
             return;
@@ -120,16 +123,32 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   }, [loadMe]);
 
   const finishLogin = useCallback(
-    async (accessToken: string) => {
+    async (accessToken: string, remember = true) => {
       await loadMe(accessToken);
-      window.localStorage.setItem(TOKEN_KEY, accessToken);
+      if (remember) {
+        window.localStorage.setItem(TOKEN_KEY, accessToken);
+        window.sessionStorage.removeItem(TOKEN_KEY);
+      } else {
+        window.sessionStorage.setItem(TOKEN_KEY, accessToken);
+        window.localStorage.removeItem(TOKEN_KEY);
+      }
     },
     [loadMe],
   );
 
   const signIn = useCallback(
-    async (email: string, password: string) => {
+    async (identifier: string, password: string, remember = true) => {
       setError(null);
+      const clean = identifier.trim();
+      let email = clean;
+      if (!clean.includes('@')) {
+        const resolved = await apiFetch<{ data: { email: string } }>('/api/auth/resolve-identifier', {
+          method: 'POST',
+          body: { identifier: clean },
+        });
+        email = resolved.data.email;
+      }
+
       const client = authClient();
       if (!client) throw new Error('Supabase Auth is not configured. Use demo login.');
       try {
@@ -147,7 +166,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
           throw new Error(authError.message);
         }
         if (!data.session) throw new Error('No session returned');
-        await finishLogin(data.session.access_token);
+        await finishLogin(data.session.access_token, remember);
       } catch (error) {
         // DEV ONLY: in local demo/dev mode, allow signing into locally registered accounts
         // when Supabase Auth is unreachable or the account was created in local dev fallback.
@@ -156,7 +175,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
             method: 'POST',
             body: { email: email.trim() },
           });
-          await finishLogin(res.accessToken);
+          await finishLogin(res.accessToken, remember);
           return;
         }
         throw error;
@@ -164,6 +183,43 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     },
     [finishLogin],
   );
+
+  const signInWithOAuth = useCallback(async (provider: 'google' | 'apple' | 'facebook') => {
+    setError(null);
+    const client = authClient();
+    if (!client || !supabaseUrl || !supabaseKey) {
+      throw new Error('Social sign-in is not configured yet. Please log in with Email, Phone, or Username.');
+    }
+
+    try {
+      const settingsRes = await fetch(`${supabaseUrl}/auth/v1/settings`, {
+        headers: { apikey: supabaseKey },
+      });
+      if (settingsRes.ok) {
+        const settings = (await settingsRes.json()) as { external?: Record<string, boolean> };
+        if (settings.external && settings.external[provider] === false) {
+          const name = provider.charAt(0).toUpperCase() + provider.slice(1);
+          throw new Error(
+            `${name} sign-in is not enabled on this project yet. Please use Email, Phone, or Username above.`,
+          );
+        }
+      }
+    } catch (err) {
+      if (err instanceof Error && /not enabled/i.test(err.message)) throw err;
+    }
+
+    const redirectTo = `${window.location.origin}/dashboard`;
+    const { data, error: oauthErr } = await client.auth.signInWithOAuth({
+      provider,
+      options: { redirectTo },
+    });
+    if (oauthErr) {
+      throw new Error(oauthErr.message);
+    }
+    if (data?.url) {
+      window.location.assign(data.url);
+    }
+  }, []);
 
   const demoSignIn = useCallback(
     async (email?: string) => {
@@ -192,13 +248,14 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   const signOut = useCallback(() => {
     window.localStorage.removeItem(TOKEN_KEY);
+    window.sessionStorage.removeItem(TOKEN_KEY);
     setToken(null);
     setMe(null);
     authClient()?.auth.signOut().catch(() => undefined);
   }, []);
 
   const refreshMe = useCallback(async () => {
-    const saved = window.localStorage.getItem(TOKEN_KEY);
+    const saved = window.localStorage.getItem(TOKEN_KEY) || window.sessionStorage.getItem(TOKEN_KEY);
     if (saved) await loadMe(saved);
   }, [loadMe]);
 
@@ -209,6 +266,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       me,
       error,
       signIn,
+      signInWithOAuth,
       demoSignIn,
       registerCompany,
       signOut,
@@ -216,7 +274,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       can: (...roles) => !!me && roles.includes(me.role),
       canDo: (module, action) => !!me && me.permissions.includes(`${module}:${action}`),
     }),
-    [ready, token, me, error, signIn, demoSignIn, registerCompany, signOut, refreshMe],
+    [ready, token, me, error, signIn, signInWithOAuth, demoSignIn, registerCompany, signOut, refreshMe],
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
