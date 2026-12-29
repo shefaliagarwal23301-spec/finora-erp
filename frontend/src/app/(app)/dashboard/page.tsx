@@ -207,32 +207,33 @@ export default function DashboardPage() {
           {canCreateEntry && (
             <Link
               href="/journal/new"
-              className="inline-flex h-10 items-center gap-2 rounded-xl bg-gradient-to-r from-[#061C42] via-[#0D47E3] to-[#1D74FF] px-4 text-[13px] font-bold text-white shadow-[0_10px_24px_-6px_rgba(13,71,227,0.55)] transition hover:-translate-y-[1px] hover:brightness-110"
+              className="group inline-flex h-10 items-center gap-2 rounded-xl bg-gradient-to-r from-[#061C42] via-[#0D47E3] to-[#1D74FF] px-4 text-[13px] font-bold text-white shadow-[0_10px_24px_-6px_rgba(13,71,227,0.55)] transition-all duration-200 ease-out hover:-translate-y-1 hover:shadow-[0_14px_28px_-6px_rgba(13,71,227,0.7)] hover:brightness-110 active:translate-y-0"
             >
-              <Plus className="h-4 w-4" strokeWidth={2.5} />
-              <span>New Entry</span>
+              <Plus className="h-4 w-4 transition-transform duration-200 group-hover:rotate-90" strokeWidth={2.5} />
+              <span className="transition-transform duration-200 group-hover:-translate-y-0.5">New Entry</span>
             </Link>
           )}
         </div>
       </div>
 
-      {/* 4 Enterprise KPI Cards */}
+      {/* 4 Enterprise KPI Cards with Tactile Upward Hover-Lift */}
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         {/* Card 1: Total Revenue */}
-        <div className="finora-card-hover group relative overflow-hidden rounded-2xl border border-[#D8E5F8] bg-white p-4 sm:p-5">
-          <div className="pointer-events-none absolute inset-x-0 top-0 h-[2.5px] bg-gradient-to-r from-[#061C42] via-[#0D47E3] to-[#1D74FF]" />
-          <div className="flex items-start justify-between gap-3">
+        <div className="group relative overflow-hidden rounded-2xl border border-[#D8E5F8] bg-gradient-to-br from-white via-white to-[#F2F7FF] p-4 sm:p-5 shadow-[0_4px_18px_-8px_rgba(11,31,58,0.1)] transition-all duration-200 ease-out hover:-translate-y-1.5 hover:border-[#93C5FD] hover:shadow-[0_18px_36px_-14px_rgba(13,71,227,0.28)]">
+          <div className="pointer-events-none absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-[#061C42] via-[#0D47E3] to-[#1D74FF]" />
+          <div className="pointer-events-none absolute -bottom-6 -right-6 h-24 w-24 rounded-full bg-[#1D74FF]/[0.06] transition-transform duration-300 group-hover:scale-125" />
+          <div className="relative flex items-start justify-between gap-3">
             <div className="min-w-0">
               <p className="text-[11.5px] font-semibold uppercase tracking-wider text-[#526583]">Total Revenue</p>
               <p className="mt-1.5 text-[25px] font-extrabold leading-none tracking-tight text-[#061C42] tabular-nums">
                 {formatCompact(data.kpis.revenue.value)}
               </p>
             </div>
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#061C42] to-[#0D47E3] text-white shadow-sm">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#061C42] to-[#0D47E3] text-white shadow-sm transition-transform duration-200 group-hover:scale-110">
               <TrendingUp className="h-5 w-5" />
             </div>
           </div>
-          <div className="mt-3 flex items-center justify-between gap-2">
+          <div className="relative mt-3 flex items-center justify-between gap-2">
             <span className="inline-flex items-center rounded-full bg-emerald-50 px-2.5 py-0.5 text-[11px] font-bold text-emerald-700">
               {data.kpis.revenue.changePct === null
                 ? '↑ Active fiscal year'
@@ -242,20 +243,21 @@ export default function DashboardPage() {
         </div>
 
         {/* Card 2: Gross Profit */}
-        <div className="finora-card-hover group relative overflow-hidden rounded-2xl border border-[#D8E5F8] bg-white p-4 sm:p-5">
-          <div className="pointer-events-none absolute inset-x-0 top-0 h-[2.5px] bg-gradient-to-r from-[#0D47E3] to-[#38BDF8]" />
-          <div className="flex items-start justify-between gap-3">
+        <div className="group relative overflow-hidden rounded-2xl border border-[#D8E5F8] bg-gradient-to-br from-white via-white to-[#EFF7FF] p-4 sm:p-5 shadow-[0_4px_18px_-8px_rgba(11,31,58,0.1)] transition-all duration-200 ease-out hover:-translate-y-1.5 hover:border-[#93C5FD] hover:shadow-[0_18px_36px_-14px_rgba(13,71,227,0.28)]">
+          <div className="pointer-events-none absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-[#0D47E3] to-[#38BDF8]" />
+          <div className="pointer-events-none absolute -bottom-6 -right-6 h-24 w-24 rounded-full bg-[#38BDF8]/[0.08] transition-transform duration-300 group-hover:scale-125" />
+          <div className="relative flex items-start justify-between gap-3">
             <div className="min-w-0">
               <p className="text-[11.5px] font-semibold uppercase tracking-wider text-[#526583]">Gross Profit</p>
               <p className="mt-1.5 text-[25px] font-extrabold leading-none tracking-tight text-[#061C42] tabular-nums">
                 {formatCompact(data.kpis.grossProfit.value)}
               </p>
             </div>
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#0D47E3] to-[#2785FF] text-white shadow-sm">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#0D47E3] to-[#2785FF] text-white shadow-sm transition-transform duration-200 group-hover:scale-110">
               <IndianRupee className="h-5 w-5" />
             </div>
           </div>
-          <div className="mt-3 flex items-center justify-between gap-2">
+          <div className="relative mt-3 flex items-center justify-between gap-2">
             <span className="inline-flex items-center rounded-full bg-[#EEF5FF] px-2.5 py-0.5 text-[11px] font-bold text-[#0D47E3]">
               {data.kpis.grossProfit.marginPct.toFixed(1)}% gross margin
             </span>
@@ -263,20 +265,21 @@ export default function DashboardPage() {
         </div>
 
         {/* Card 3: Operating Expense */}
-        <div className="finora-card-hover group relative overflow-hidden rounded-2xl border border-[#D8E5F8] bg-white p-4 sm:p-5">
-          <div className="pointer-events-none absolute inset-x-0 top-0 h-[2.5px] bg-gradient-to-r from-[#1E3A8A] to-[#60A5FA]" />
-          <div className="flex items-start justify-between gap-3">
+        <div className="group relative overflow-hidden rounded-2xl border border-[#D8E5F8] bg-gradient-to-br from-white via-white to-[#F3F6FC] p-4 sm:p-5 shadow-[0_4px_18px_-8px_rgba(11,31,58,0.1)] transition-all duration-200 ease-out hover:-translate-y-1.5 hover:border-[#93C5FD] hover:shadow-[0_18px_36px_-14px_rgba(13,71,227,0.28)]">
+          <div className="pointer-events-none absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-[#1E3A8A] to-[#60A5FA]" />
+          <div className="pointer-events-none absolute -bottom-6 -right-6 h-24 w-24 rounded-full bg-[#061C42]/[0.05] transition-transform duration-300 group-hover:scale-125" />
+          <div className="relative flex items-start justify-between gap-3">
             <div className="min-w-0">
               <p className="text-[11.5px] font-semibold uppercase tracking-wider text-[#526583]">Operating Expense</p>
               <p className="mt-1.5 text-[25px] font-extrabold leading-none tracking-tight text-[#061C42] tabular-nums">
                 {formatCompact(data.kpis.operatingExpenses.value)}
               </p>
             </div>
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#CFE2FF] bg-[#EEF4FF] text-[#0D47E3]">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#CFE2FF] bg-[#EEF4FF] text-[#0D47E3] transition-transform duration-200 group-hover:scale-110">
               <Wallet className="h-5 w-5" />
             </div>
           </div>
-          <div className="mt-3 flex items-center justify-between gap-2">
+          <div className="relative mt-3 flex items-center justify-between gap-2">
             <span className="inline-flex items-center rounded-full bg-slate-100 px-2.5 py-0.5 text-[11px] font-semibold text-[#475569]">
               {data.kpis.operatingExpenses.changePct === null
                 ? 'Controlled overhead'
@@ -286,20 +289,21 @@ export default function DashboardPage() {
         </div>
 
         {/* Card 4: Cash in Bank & Accounts */}
-        <div className="finora-card-hover group relative overflow-hidden rounded-2xl border border-[#D8E5F8] bg-white p-4 sm:p-5">
-          <div className="pointer-events-none absolute inset-x-0 top-0 h-[2.5px] bg-gradient-to-r from-[#0284C7] to-[#0D47E3]" />
-          <div className="flex items-start justify-between gap-3">
+        <div className="group relative overflow-hidden rounded-2xl border border-[#D8E5F8] bg-gradient-to-br from-white via-white to-[#EDF9FF] p-4 sm:p-5 shadow-[0_4px_18px_-8px_rgba(11,31,58,0.1)] transition-all duration-200 ease-out hover:-translate-y-1.5 hover:border-[#7DD3FC] hover:shadow-[0_18px_36px_-14px_rgba(2,132,199,0.28)]">
+          <div className="pointer-events-none absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-[#0284C7] to-[#0D47E3]" />
+          <div className="pointer-events-none absolute -bottom-6 -right-6 h-24 w-24 rounded-full bg-[#0EA5E9]/[0.08] transition-transform duration-300 group-hover:scale-125" />
+          <div className="relative flex items-start justify-between gap-3">
             <div className="min-w-0">
               <p className="text-[11.5px] font-semibold uppercase tracking-wider text-[#526583]">Cash &amp; Bank</p>
               <p className="mt-1.5 text-[25px] font-extrabold leading-none tracking-tight text-[#061C42] tabular-nums">
                 {formatCompact(data.kpis.cash.value)}
               </p>
             </div>
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#BAE6FD] bg-[#E0F2FE] text-[#0284C7]">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#BAE6FD] bg-[#E0F2FE] text-[#0284C7] transition-transform duration-200 group-hover:scale-110">
               <Landmark className="h-5 w-5" />
             </div>
           </div>
-          <div className="mt-3 flex items-center justify-between gap-2">
+          <div className="relative mt-3 flex items-center justify-between gap-2">
             <span className="inline-flex items-center rounded-full bg-sky-50 px-2.5 py-0.5 text-[11px] font-bold text-[#0284C7]">
               ● Available liquidity
             </span>
@@ -625,7 +629,7 @@ export default function DashboardPage() {
             </div>
             <Link
               href="/transactions"
-              className="inline-flex items-center gap-1 rounded-full bg-[#EEF4FF] px-3 py-1 text-[11.5px] font-bold text-[#0D47E3] transition hover:bg-[#DCE9FF]"
+              className="inline-flex items-center gap-1 rounded-full bg-[#EEF4FF] px-3 py-1 text-[11.5px] font-bold text-[#0D47E3] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#DCE9FF] hover:shadow-xs"
             >
               View All →
             </Link>
@@ -635,7 +639,7 @@ export default function DashboardPage() {
           <div className="mt-3.5 grid grid-cols-2 gap-2 sm:grid-cols-4">
             <Link
               href="/journal"
-              className="rounded-xl border border-[#DCE8FA] bg-[#F5F9FF] p-2.5 text-center transition hover:border-[#93C5FD] hover:bg-[#EAF2FF]"
+              className="rounded-xl border border-[#DCE8FA] bg-[#F5F9FF] p-2.5 text-center transition-all duration-200 hover:-translate-y-1 hover:border-[#93C5FD] hover:bg-[#EAF2FF] hover:shadow-sm"
             >
               <TrendingUp className="mx-auto h-4 w-4 text-[#0D47E3]" />
               <p className="mt-1.5 text-[10.5px] font-semibold text-[#526583]">Revenue</p>
@@ -646,7 +650,7 @@ export default function DashboardPage() {
 
             <Link
               href="/journal"
-              className="rounded-xl border border-[#D8EDFF] bg-[#F2F9FF] p-2.5 text-center transition hover:border-[#7DD3FC] hover:bg-[#E4F4FF]"
+              className="rounded-xl border border-[#D8EDFF] bg-[#F2F9FF] p-2.5 text-center transition-all duration-200 hover:-translate-y-1 hover:border-[#7DD3FC] hover:bg-[#E4F4FF] hover:shadow-sm"
             >
               <IndianRupee className="mx-auto h-4 w-4 text-[#1D74FF]" />
               <p className="mt-1.5 text-[10.5px] font-semibold text-[#526583]">Gross Profit</p>
@@ -657,7 +661,7 @@ export default function DashboardPage() {
 
             <Link
               href="/transactions"
-              className="rounded-xl border border-[#DCE8FA] bg-[#F6F8FC] p-2.5 text-center transition hover:border-[#93C5FD] hover:bg-[#ECF1FA]"
+              className="rounded-xl border border-[#DCE8FA] bg-[#F6F8FC] p-2.5 text-center transition-all duration-200 hover:-translate-y-1 hover:border-[#93C5FD] hover:bg-[#ECF1FA] hover:shadow-sm"
             >
               <Wallet className="mx-auto h-4 w-4 text-[#061C42]" />
               <p className="mt-1.5 text-[10.5px] font-semibold text-[#526583]">Expenses</p>
@@ -668,7 +672,7 @@ export default function DashboardPage() {
 
             <Link
               href="/ledger"
-              className="rounded-xl border border-[#CBE7FE] bg-[#F0F9FF] p-2.5 text-center transition hover:border-[#7DD3FC] hover:bg-[#E2F4FF]"
+              className="rounded-xl border border-[#CBE7FE] bg-[#F0F9FF] p-2.5 text-center transition-all duration-200 hover:-translate-y-1 hover:border-[#7DD3FC] hover:bg-[#E2F4FF] hover:shadow-sm"
             >
               <Landmark className="mx-auto h-4 w-4 text-[#0284C7]" />
               <p className="mt-1.5 text-[10.5px] font-semibold text-[#526583]">Cash &amp; Bank</p>
@@ -813,7 +817,7 @@ export default function DashboardPage() {
           <div className="relative z-10 mt-4">
             <Link
               href="/reports"
-              className="inline-flex items-center gap-1.5 rounded-full bg-white px-4 py-2 text-[12px] font-extrabold text-[#061C42] shadow-sm transition hover:bg-[#EAF3FF]"
+              className="inline-flex items-center gap-1.5 rounded-full bg-white px-4 py-2 text-[12px] font-extrabold text-[#061C42] shadow-sm transition-all duration-200 hover:-translate-y-1 hover:bg-[#EAF3FF] hover:shadow-md"
             >
               <span>Explore Reports</span>
               <ArrowUpRight className="h-3.5 w-3.5 text-[#0D47E3]" />
