@@ -189,40 +189,33 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const notifCount = notifs.length > 0 ? Math.min(notifs.length, 9) : 0;
 
   const sidebarContent = (
-    <div className="relative flex h-full flex-col overflow-hidden bg-gradient-to-b from-[#03102B] via-[#061C42] to-[#08265B] text-white select-none">
-      {/* Top FINORA Brand Showcase — Razor-Sharp & Clear */}
+    <div className="relative flex h-full flex-col overflow-hidden bg-gradient-to-b from-[#030F29] via-[#061C42] to-[#082252] text-white select-none">
+      {/* Top FINORA Brand Showcase — Clean, Minimal, Zero Light Bloom */}
       <div className="relative flex flex-col items-center px-5 pt-6 pb-4">
         <Link href="/dashboard" className="transition-transform duration-200 hover:-translate-y-0.5 hover:scale-[1.03]">
           <FinoraLogo variant="dark" size="sm" showSubtitle={false} />
         </Link>
-        <span className="mt-2.5 inline-flex items-center gap-2 rounded-full border border-[#38BDF8]/65 bg-[#092763] px-3 py-1 text-[10px] font-bold tracking-[0.15em] text-[#E0F2FE] shadow-[0_6px_18px_-6px_rgba(56,189,248,0.55)]">
-          <span className="relative flex h-2 w-2">
-            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#38BDF8] opacity-75" />
-            <span className="relative inline-flex h-2 w-2 rounded-full bg-[#7DD3FC]" />
-          </span>
-          <span>SMART CLOUD ERP</span>
-        </span>
       </div>
 
-      {/* Crisp divider */}
-      <div className="mx-4 mb-2 h-px bg-gradient-to-r from-transparent via-[#38BDF8]/60 to-transparent" />
+      {/* Minimal Dark-Neon Divider */}
+      <div className="mx-5 mb-3 h-px bg-gradient-to-r from-transparent via-[#1D4ED8]/75 to-transparent" />
 
-      {/* Navigation Links with Razor-Sharp Icons & Tactile Upward Hover-Lift */}
-      <nav className="relative flex-1 overflow-y-auto px-3.5 py-1.5 space-y-1.5">
+      {/* Navigation Links with Crisp Lucide Icons & Minimal Dark-Neon Active State */}
+      <nav className="relative flex-1 overflow-y-auto px-3.5 py-1 space-y-1.5">
         {/* Dashboard */}
         <Link
           href="/dashboard"
           className={`group flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-[13.5px] font-semibold antialiased transition-all duration-200 ease-out hover:-translate-y-1 ${
             matchesPath(pathname, '/dashboard')
-              ? 'border border-sky-300/50 bg-gradient-to-r from-[#0F52EB] via-[#1D74FF] to-[#2B8CFF] text-white shadow-[0_10px_24px_-6px_rgba(56,189,248,0.65)]'
-              : 'text-[#EEF5FF] hover:bg-white/[0.11] hover:text-white hover:shadow-[0_10px_20px_-8px_rgba(56,189,248,0.35)]'
+              ? 'border border-[#2563EB]/80 bg-[#0B2C72] text-white shadow-[0_6px_16px_-6px_rgba(29,78,216,0.7)]'
+              : 'text-[#EEF5FF] hover:bg-white/[0.08] hover:text-white'
           }`}
         >
           <span
             className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg transition-transform duration-200 group-hover:scale-110 ${
               matchesPath(pathname, '/dashboard')
-                ? 'bg-white/25'
-                : 'border border-sky-400/25 bg-[#0B2D70] group-hover:border-sky-300/55 group-hover:bg-[#123D8F]'
+                ? 'bg-[#1D4ED8]/60 border border-[#3B82F6]/60'
+                : 'border border-[#1E3A8A]/70 bg-[#092254] group-hover:border-[#2563EB]/80'
             }`}
           >
             <SidebarFinanceIcon name="dashboard" active={matchesPath(pathname, '/dashboard')} className="h-[17px] w-[17px]" />
@@ -235,22 +228,22 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           <button
             type="button"
             onClick={() => setAccountingOpen((v) => !v)}
-            className="group flex w-full items-center justify-between rounded-xl px-3.5 py-2.5 text-[13.5px] font-semibold text-[#EEF5FF] antialiased transition-all duration-200 ease-out hover:-translate-y-1 hover:bg-white/[0.11] hover:text-white hover:shadow-[0_10px_20px_-8px_rgba(56,189,248,0.3)]"
+            className="group flex w-full items-center justify-between rounded-xl px-3.5 py-2.5 text-[13.5px] font-semibold text-[#EEF5FF] antialiased transition-all duration-200 ease-out hover:-translate-y-1 hover:bg-white/[0.08] hover:text-white"
           >
             <span className="flex items-center gap-3">
-              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-sky-400/25 bg-[#0B2D70] transition-transform duration-200 group-hover:scale-110 group-hover:border-sky-300/55 group-hover:bg-[#123D8F]">
+              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-[#1E3A8A]/70 bg-[#092254] transition-transform duration-200 group-hover:scale-110 group-hover:border-[#2563EB]/80">
                 <SidebarFinanceIcon name="accounting" className="h-[17px] w-[17px]" />
               </span>
               <span>Accounting</span>
             </span>
             {accountingOpen ? (
-              <ChevronDown className="h-4 w-4 text-[#BAE6FD]" />
+              <ChevronDown className="h-4 w-4 text-[#93C5FD]" />
             ) : (
-              <ChevronRight className="h-4 w-4 text-[#BAE6FD]" />
+              <ChevronRight className="h-4 w-4 text-[#93C5FD]" />
             )}
           </button>
           {accountingOpen && (
-            <div className="mt-1 space-y-1 border-l border-sky-400/25 ml-6 pl-2.5">
+            <div className="mt-1 space-y-1 border-l border-[#1E3A8A]/70 ml-6 pl-2.5">
               {ACCOUNTING_ITEMS.map((item) => {
                 const active = matchesPath(pathname, item.href, item.matchPrefixes);
                 return (
@@ -259,8 +252,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                     href={item.href}
                     className={`group flex items-center gap-2.5 rounded-xl px-3 py-2 text-[13px] antialiased transition-all duration-200 ease-out hover:-translate-y-1 ${
                       active
-                        ? 'bg-gradient-to-r from-[#0F52EB] to-[#1D74FF] font-semibold text-white shadow-[0_8px_18px_-6px_rgba(29,116,255,0.65)]'
-                        : 'font-medium text-[#E2EEFF] hover:bg-white/[0.11] hover:text-white hover:shadow-[0_8px_16px_-8px_rgba(56,189,248,0.35)]'
+                        ? 'border border-[#2563EB]/80 bg-[#0B2C72] font-semibold text-white shadow-[0_6px_14px_-6px_rgba(29,78,216,0.65)]'
+                        : 'font-medium text-[#E2EEFF] hover:bg-white/[0.08] hover:text-white'
                     }`}
                   >
                     <SidebarFinanceIcon
@@ -281,26 +274,26 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           <button
             type="button"
             onClick={() => setReportsOpen((v) => !v)}
-            className={`group flex w-full items-center justify-between rounded-xl px-3.5 py-2.5 text-[13.5px] font-semibold antialiased transition-all duration-200 ease-out hover:-translate-y-1 hover:shadow-[0_10px_20px_-8px_rgba(56,189,248,0.3)] ${
+            className={`group flex w-full items-center justify-between rounded-xl px-3.5 py-2.5 text-[13.5px] font-semibold antialiased transition-all duration-200 ease-out hover:-translate-y-1 ${
               ['/reports', '/invoices', '/audit'].some((p) => pathname.startsWith(p))
-                ? 'bg-white/[0.12] text-white'
-                : 'text-[#EEF5FF] hover:bg-white/[0.11] hover:text-white'
+                ? 'bg-white/[0.09] text-white'
+                : 'text-[#EEF5FF] hover:bg-white/[0.08] hover:text-white'
             }`}
           >
             <span className="flex items-center gap-3">
-              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-sky-400/25 bg-[#0B2D70] transition-transform duration-200 group-hover:scale-110 group-hover:border-sky-300/55 group-hover:bg-[#123D8F]">
+              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-[#1E3A8A]/70 bg-[#092254] transition-transform duration-200 group-hover:scale-110 group-hover:border-[#2563EB]/80">
                 <SidebarFinanceIcon name="reports" className="h-[17px] w-[17px]" />
               </span>
               <span>Reports</span>
             </span>
             {reportsOpen ? (
-              <ChevronDown className="h-4 w-4 text-[#BAE6FD]" />
+              <ChevronDown className="h-4 w-4 text-[#93C5FD]" />
             ) : (
-              <ChevronRight className="h-4 w-4 text-[#BAE6FD]" />
+              <ChevronRight className="h-4 w-4 text-[#93C5FD]" />
             )}
           </button>
           {reportsOpen && (
-            <div className="mt-1 space-y-1 border-l border-sky-400/25 ml-6 pl-2.5">
+            <div className="mt-1 space-y-1 border-l border-[#1E3A8A]/70 ml-6 pl-2.5">
               {REPORT_ITEMS.map((item) => {
                 const active = matchesPath(pathname, item.href, item.matchPrefixes);
                 return (
@@ -309,8 +302,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                     href={item.href}
                     className={`group flex items-center gap-2.5 rounded-xl px-3 py-2 text-[13px] antialiased transition-all duration-200 ease-out hover:-translate-y-1 ${
                       active
-                        ? 'bg-gradient-to-r from-[#0F52EB] to-[#1D74FF] font-semibold text-white shadow-[0_8px_18px_-6px_rgba(29,116,255,0.65)]'
-                        : 'font-medium text-[#E2EEFF] hover:bg-white/[0.11] hover:text-white hover:shadow-[0_8px_16px_-8px_rgba(56,189,248,0.35)]'
+                        ? 'border border-[#2563EB]/80 bg-[#0B2C72] font-semibold text-white shadow-[0_6px_14px_-6px_rgba(29,78,216,0.65)]'
+                        : 'font-medium text-[#E2EEFF] hover:bg-white/[0.08] hover:text-white'
                     }`}
                   >
                     <SidebarFinanceIcon
@@ -331,15 +324,15 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           href="/settings/company"
           className={`group flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-[13.5px] font-semibold antialiased transition-all duration-200 ease-out hover:-translate-y-1 ${
             pathname.startsWith('/settings')
-              ? 'border border-sky-300/50 bg-gradient-to-r from-[#0F52EB] via-[#1D74FF] to-[#2B8CFF] text-white shadow-[0_10px_24px_-6px_rgba(56,189,248,0.65)]'
-              : 'text-[#EEF5FF] hover:bg-white/[0.11] hover:text-white hover:shadow-[0_10px_20px_-8px_rgba(56,189,248,0.35)]'
+              ? 'border border-[#2563EB]/80 bg-[#0B2C72] text-white shadow-[0_6px_16px_-6px_rgba(29,78,216,0.7)]'
+              : 'text-[#EEF5FF] hover:bg-white/[0.08] hover:text-white'
           }`}
         >
           <span
             className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg transition-transform duration-200 group-hover:scale-110 ${
               pathname.startsWith('/settings')
-                ? 'bg-white/25'
-                : 'border border-sky-400/25 bg-[#0B2D70] group-hover:border-sky-300/55 group-hover:bg-[#123D8F]'
+                ? 'bg-[#1D4ED8]/60 border border-[#3B82F6]/60'
+                : 'border border-[#1E3A8A]/70 bg-[#092254] group-hover:border-[#2563EB]/80'
             }`}
           >
             <SidebarFinanceIcon name="settings" active={pathname.startsWith('/settings')} className="h-[17px] w-[17px]" />
@@ -352,15 +345,15 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           href="/help"
           className={`group flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-[13.5px] font-semibold antialiased transition-all duration-200 ease-out hover:-translate-y-1 ${
             pathname.startsWith('/help')
-              ? 'border border-sky-300/50 bg-gradient-to-r from-[#0F52EB] via-[#1D74FF] to-[#2B8CFF] text-white shadow-[0_10px_24px_-6px_rgba(56,189,248,0.65)]'
-              : 'text-[#EEF5FF] hover:bg-white/[0.11] hover:text-white hover:shadow-[0_10px_20px_-8px_rgba(56,189,248,0.35)]'
+              ? 'border border-[#2563EB]/80 bg-[#0B2C72] text-white shadow-[0_6px_16px_-6px_rgba(29,78,216,0.7)]'
+              : 'text-[#EEF5FF] hover:bg-white/[0.08] hover:text-white'
           }`}
         >
           <span
             className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg transition-transform duration-200 group-hover:scale-110 ${
               pathname.startsWith('/help')
-                ? 'bg-white/25'
-                : 'border border-sky-400/25 bg-[#0B2D70] group-hover:border-sky-300/55 group-hover:bg-[#123D8F]'
+                ? 'bg-[#1D4ED8]/60 border border-[#3B82F6]/60'
+                : 'border border-[#1E3A8A]/70 bg-[#092254] group-hover:border-[#2563EB]/80'
             }`}
           >
             <SidebarFinanceIcon name="help" active={pathname.startsWith('/help')} className="h-[17px] w-[17px]" />
@@ -371,11 +364,11 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
       {/* Bottom ERP Tagline */}
       <div className="relative p-3.5">
-        <div className="rounded-2xl border border-sky-400/20 bg-white/[0.06] px-4 py-3.5 text-center">
+        <div className="rounded-2xl border border-[#1E3A8A]/60 bg-[#041434]/80 px-4 py-3 text-center">
           <p className="text-[11.5px] font-bold tracking-wide text-white">
             Financial Management ERP
           </p>
-          <p className="mt-1 text-[11px] italic text-sky-200/85 leading-snug">
+          <p className="mt-1 text-[11px] italic text-[#93C5FD]/80 leading-snug">
             Smarter Finance.
             <br />
             Stronger Business.

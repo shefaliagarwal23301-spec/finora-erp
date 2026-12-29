@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { Suspense, useState } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { ChevronRight, Plus, Search, Trash2, X } from 'lucide-react';
+import { BookOpen, CheckCircle2, ChevronRight, IndianRupee, Plus, Search, Trash2, X } from 'lucide-react';
 import { apiFetch } from '@/lib/api';
 import { useAuth } from '@/lib/auth';
 import { formatDate, formatMoney } from '@/lib/format';
@@ -57,26 +57,82 @@ function JournalListPage() {
   const canDeleteEntry = can('company_admin', 'finance_manager');
   const totalPages = query.data ? Math.max(1, Math.ceil(query.data.pagination.total / query.data.pagination.pageSize)) : 1;
   const visibleEntries = (query.data?.data ?? []).filter((e) => !hideReversed || e.status !== 'reversed');
+  const currency = me?.company.currency ?? 'INR';
+  const postedOnPage = visibleEntries.filter((e) => e.status === 'posted').length;
+  const pageVolume = visibleEntries.reduce((sum, e) => sum + Number(e.amount || 0), 0);
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-4">
       <PageHeader
         title="Journal Entries"
         subtitle="Double-entry ledger. Posted entries are immutable; corrections use reversals."
         icon={<SidebarFinanceIcon name="journal" active className="h-6 w-6" />}
         actions={
           canWrite && (
-            <Link href="/journal/new" className="btn-primary">
-              <Plus className="h-4 w-4" /> New entry
+            <Link
+              href="/journal/new"
+              className="btn-primary !transition-all !duration-200 hover:!-translate-y-0.5 hover:shadow-[0_12px_26px_-6px_rgba(13,71,227,0.65)]"
+            >
+              <Plus className="h-4 w-4" /> New Entry
             </Link>
           )
         }
       />
 
-      <div className="card overflow-hidden">
-        <div className="flex flex-col gap-3 border-b border-line px-4 py-3.5 sm:flex-row sm:items-center">
+      {/* Executive Summary Cards */}
+      <div className="grid gap-3.5 sm:grid-cols-3">
+        <div className="relative overflow-hidden rounded-2xl border border-[#D8E5F8] bg-gradient-to-br from-white via-white to-[#F2F7FF] p-4 shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-[#93C5FD] hover:shadow-md">
+          <div className="pointer-events-none absolute inset-x-0 top-0 h-[2.5px] bg-gradient-to-r from-[#061C42] to-[#0D47E3]" />
+          <div className="flex items-center justify-between gap-3">
+            <div>
+              <p className="text-[11px] font-semibold uppercase tracking-wider text-[#526583]">Total Entries</p>
+              <p className="mt-1 text-[22px] font-extrabold text-[#061C42] tabular-nums">
+                {query.data ? query.data.pagination.total : '—'}
+              </p>
+            </div>
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-[#061C42] to-[#0D47E3] text-white shadow-xs">
+              <BookOpen className="h-5 w-5" />
+            </div>
+          </div>
+        </div>
+
+        <div className="relative overflow-hidden rounded-2xl border border-[#D8E5F8] bg-gradient-to-br from-white via-white to-[#EFF7FF] p-4 shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-[#93C5FD] hover:shadow-md">
+          <div className="pointer-events-none absolute inset-x-0 top-0 h-[2.5px] bg-gradient-to-r from-[#0D47E3] to-[#2563EB]" />
+          <div className="flex items-center justify-between gap-3">
+            <div>
+              <p className="text-[11px] font-semibold uppercase tracking-wider text-[#526583]">Posted (This View)</p>
+              <p className="mt-1 text-[22px] font-extrabold text-[#061C42] tabular-nums">
+                {query.data ? postedOnPage : '—'}
+              </p>
+            </div>
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#CFE2FF] bg-[#EEF4FF] text-[#0D47E3]">
+              <CheckCircle2 className="h-5 w-5" />
+            </div>
+          </div>
+        </div>
+
+        <div className="relative overflow-hidden rounded-2xl border border-[#D8E5F8] bg-gradient-to-br from-white via-white to-[#EDF7FF] p-4 shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-[#7DD3FC] hover:shadow-md">
+          <div className="pointer-events-none absolute inset-x-0 top-0 h-[2.5px] bg-gradient-to-r from-[#0284C7] to-[#0D47E3]" />
+          <div className="flex items-center justify-between gap-3">
+            <div>
+              <p className="text-[11px] font-semibold uppercase tracking-wider text-[#526583]">Page Ledger Value</p>
+              <p className="mt-1 text-[22px] font-extrabold text-[#061C42] tabular-nums">
+                {query.data ? formatMoney(pageVolume, currency) : '—'}
+              </p>
+            </div>
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#BAE6FD] bg-[#E0F2FE] text-[#0284C7]">
+              <IndianRupee className="h-5 w-5" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Colored Enterprise Ledger Table Card */}
+      <div className="overflow-hidden rounded-2xl border border-[#D4E2F7] bg-white shadow-[0_8px_28px_-14px_rgba(11,31,58,0.14)]">
+        {/* Tinted Filter Bar */}
+        <div className="flex flex-col gap-3 border-b border-[#DCE8FA] bg-[#F4F8FF] px-4 py-3.5 sm:flex-row sm:items-center">
           <div className="relative flex-1 sm:max-w-xs">
-            <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-faint" />
+            <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#0D47E3]/70" />
             <input
               value={search}
               onChange={(e) => {
@@ -84,7 +140,7 @@ function JournalListPage() {
                 setPage(1);
               }}
               placeholder="Search entry no. or memo"
-              className="input pl-9"
+              className="input !border-[#CFE0F5] !bg-white pl-9"
             />
             {search && (
               <button
@@ -92,7 +148,7 @@ function JournalListPage() {
                   setSearch('');
                   setPage(1);
                 }}
-                className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded p-1 text-ink-faint hover:bg-slate-100"
+                className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded p-1 text-slate-400 hover:bg-slate-100"
                 aria-label="Clear search"
               >
                 <X className="h-3.5 w-3.5" />
@@ -105,26 +161,27 @@ function JournalListPage() {
               setStatus(e.target.value);
               setPage(1);
             }}
-            className="input sm:w-44"
+            className="input !border-[#CFE0F5] !bg-white sm:w-44"
           >
             <option value="">All statuses</option>
             <option value="draft">Draft</option>
             <option value="posted">Posted</option>
             <option value="reversed">Reversed</option>
           </select>
-          <label className="inline-flex cursor-pointer items-center gap-2 text-xs font-medium text-slate-600">
+          <label className="inline-flex cursor-pointer items-center gap-2 text-xs font-semibold text-[#334155]">
             <input
               type="checkbox"
               checked={hideReversed}
               onChange={(e) => setHideReversed(e.target.checked)}
-              className="rounded border-slate-300 text-[#1E3A8A]"
+              className="rounded border-slate-300 text-[#0D47E3] focus:ring-[#0D47E3]"
             />
             Hide reversed
           </label>
-          <p className="text-[11px] text-ink-muted sm:ml-auto">
+          <span className="inline-flex items-center rounded-full border border-[#CFE2FF] bg-white px-3 py-1 text-[11px] font-bold text-[#0D47E3] sm:ml-auto">
             {query.data ? `${query.data.pagination.total} entries` : '—'}
-          </p>
+          </span>
         </div>
+
         {deleteErr && <p className="border-b border-red-100 bg-red-50 px-5 py-2 text-xs text-red-700">{deleteErr}</p>}
 
         {query.isLoading ? (
@@ -145,61 +202,66 @@ function JournalListPage() {
           />
         ) : (
           <div className="overflow-x-auto">
-            <table className="w-full min-w-[720px] text-sm">
+            <table className="w-full min-w-[740px] text-sm">
               <thead>
-                <tr className="table-head">
-                  <th className="px-5 py-3 font-semibold">Entry no.</th>
-                  <th className="px-5 py-3 font-semibold">Date</th>
-                  <th className="px-5 py-3 font-semibold">Description</th>
-                  <th className="px-5 py-3 text-right font-semibold">Amount</th>
-                  <th className="px-5 py-3 text-right font-semibold">Status</th>
-                  <th className="w-8 px-3 py-3" />
+                <tr className="bg-gradient-to-r from-[#061C42] via-[#0B2D70] to-[#0D47E3] text-left text-[11px] font-bold uppercase tracking-wider text-white">
+                  <th className="px-5 py-3.5">Entry No.</th>
+                  <th className="px-5 py-3.5">Date</th>
+                  <th className="px-5 py-3.5">Description</th>
+                  <th className="px-5 py-3.5 text-right">Amount</th>
+                  <th className="px-5 py-3.5 text-right">Status</th>
+                  <th className="w-20 px-4 py-3.5 text-right">Action</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-line">
-                {visibleEntries.map((entry) => (
+              <tbody className="divide-y divide-[#E4EEFC]">
+                {visibleEntries.map((entry, idx) => (
                   <tr
                     key={entry.id}
                     onClick={() => router.push(`/journal/${entry.id}`)}
-                    className="group cursor-pointer transition hover:bg-blue-50/50"
+                    className={`group cursor-pointer transition-colors duration-150 ${
+                      idx % 2 === 0 ? 'bg-white' : 'bg-[#F5F9FF]'
+                    } hover:bg-[#E7F0FF]`}
                   >
                     <td className="whitespace-nowrap px-5 py-3.5">
                       <Link
                         href={`/journal/${entry.id}`}
                         onClick={(e) => e.stopPropagation()}
-                        className="font-bold text-[#1E3A8A] group-hover:text-[#0F2557] group-hover:underline"
+                        className="inline-flex items-center rounded-lg border border-[#CFE2FF] bg-[#EEF4FF] px-2.5 py-1 text-[12px] font-bold text-[#0D47E3] transition group-hover:border-[#0D47E3] group-hover:bg-white"
                       >
                         {entry.entryNo}
                       </Link>
                     </td>
-                    <td className="whitespace-nowrap px-5 py-3.5 text-[12px] text-ink-muted">{formatDate(entry.date)}</td>
-                    <td className="max-w-[320px] px-5 py-3.5">
-                      <p className="truncate text-[13px] text-ink">{entry.memo}</p>
+                    <td className="whitespace-nowrap px-5 py-3.5 text-[12.5px] font-medium text-[#475569]">
+                      {formatDate(entry.date)}
                     </td>
-                    <td className="whitespace-nowrap px-5 py-3.5 text-right text-[12px] font-semibold tabular-nums text-ink">
-                      {formatMoney(entry.amount, me?.company.currency ?? 'INR')}
+                    <td className="max-w-[340px] px-5 py-3.5">
+                      <p className="truncate text-[13px] font-medium text-[#0B1E47]">{entry.memo}</p>
+                    </td>
+                    <td className="whitespace-nowrap px-5 py-3.5 text-right text-[13px] font-bold tabular-nums text-[#061C42]">
+                      {formatMoney(entry.amount, currency)}
                     </td>
                     <td className="whitespace-nowrap px-5 py-3.5 text-right">
                       <StatusPill status={entry.status} />
                     </td>
-                    <td className="whitespace-nowrap px-3 py-3.5 text-right">
+                    <td className="whitespace-nowrap px-4 py-3.5 text-right">
                       <div className="inline-flex items-center gap-1.5">
                         {canDeleteEntry && (
                           <button
                             type="button"
                             title="Delete entry"
+                            aria-label={`Delete ${entry.entryNo}`}
                             onClick={(e) => {
                               e.stopPropagation();
                               if (window.confirm(`Permanently delete ${entry.entryNo}?`)) {
                                 deleteEntry.mutate(entry.id);
                               }
                             }}
-                            className="rounded-lg p-1.5 text-slate-400 hover:bg-red-50 hover:text-red-600"
+                            className="rounded-lg border border-slate-200 bg-slate-100 p-1.5 text-slate-500 transition-all duration-150 hover:-translate-y-0.5 hover:border-slate-300 hover:bg-slate-200 hover:text-slate-700"
                           >
                             <Trash2 className="h-3.5 w-3.5" />
                           </button>
                         )}
-                        <ChevronRight className="inline h-4 w-4 text-slate-300 group-hover:text-[#1E3A8A]" />
+                        <ChevronRight className="inline h-4 w-4 text-slate-400 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:text-[#0D47E3]" />
                       </div>
                     </td>
                   </tr>
@@ -210,16 +272,20 @@ function JournalListPage() {
         )}
 
         {query.data && query.data.pagination.total > 0 && (
-          <div className="flex items-center justify-between border-t border-line px-5 py-3">
-            <p className="text-[11px] text-ink-muted">
+          <div className="flex items-center justify-between border-t border-[#DCE8FA] bg-[#F4F8FF] px-5 py-3">
+            <p className="text-[11.5px] font-semibold text-[#526583]">
               Page {query.data.pagination.page} of {totalPages}
             </p>
             <div className="flex gap-2">
-              <button className="btn-ghost !px-3 !py-1.5 text-xs" disabled={page <= 1} onClick={() => setPage((p) => p - 1)}>
+              <button
+                className="btn-ghost !bg-white !px-3 !py-1.5 text-xs"
+                disabled={page <= 1}
+                onClick={() => setPage((p) => p - 1)}
+              >
                 Previous
               </button>
               <button
-                className="btn-ghost !px-3 !py-1.5 text-xs"
+                className="btn-ghost !bg-white !px-3 !py-1.5 text-xs"
                 disabled={page >= totalPages}
                 onClick={() => setPage((p) => p + 1)}
               >

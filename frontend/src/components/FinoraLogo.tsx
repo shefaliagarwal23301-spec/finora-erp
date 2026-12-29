@@ -72,16 +72,16 @@ export function FinoraLogo({
   return (
     <div className={`inline-flex flex-col ${align === 'center' ? 'items-center text-center' : 'items-start text-left'}`}>
       <div className="relative inline-flex items-center justify-center">
-        {/* Crisp subtle outer aura */}
+        {/* Subtle dark-neon framing glow (zero bright wash) */}
         <span
           aria-hidden="true"
-          className={`pointer-events-none absolute -inset-1 rounded-3xl blur-md ${
-            isDarkBg ? 'bg-[#38BDF8]/30' : 'bg-[#1D74FF]/15'
+          className={`pointer-events-none absolute -inset-0.5 rounded-3xl blur-sm ${
+            isDarkBg ? 'bg-[#1D4ED8]/25' : 'bg-[#1D74FF]/12'
           }`}
         />
-        {/* Unified Deep-Navy Glassmorphic Emblem Frame across Left, Right & Sidebar */}
+        {/* Unified Deep-Navy Emblem Frame across Left, Right & Sidebar */}
         <span
-          className={`relative inline-flex items-center justify-center ${boxPad} border border-[#38BDF8]/55 bg-gradient-to-br from-[#061C42] via-[#0B2D74] to-[#0D47E3] shadow-[0_8px_20px_-6px_rgba(13,71,227,0.55),inset_0_1px_1px_rgba(255,255,255,0.3)]`}
+          className={`relative inline-flex items-center justify-center ${boxPad} border border-[#2563EB]/65 bg-gradient-to-br from-[#051638] via-[#0A2968] to-[#0D47E3] shadow-[0_6px_16px_-6px_rgba(13,71,227,0.6),inset_0_1px_1px_rgba(255,255,255,0.22)]`}
         >
           <FinoraMark className={markSize} />
         </span>
@@ -99,19 +99,19 @@ export function FinoraLogo({
         </span>
         <span
           className={`ml-0.5 text-[9.5px] font-extrabold ${
-            isDarkBg ? 'text-[#7DD3FC]' : 'text-[#0D47E3]'
+            isDarkBg ? 'text-[#60A5FA]' : 'text-[#0D47E3]'
           }`}
         >
           ™
         </span>
       </div>
 
-      {/* Crisp Divider Beam */}
+      {/* Minimal Dark-Neon Divider */}
       <div className="mt-1.5 flex items-center justify-center">
         <span
-          className={`h-[2px] w-14 rounded-full ${
+          className={`h-[2px] w-12 rounded-full ${
             isDarkBg
-              ? 'bg-gradient-to-r from-transparent via-[#38BDF8] to-transparent'
+              ? 'bg-gradient-to-r from-transparent via-[#2563EB] to-transparent'
               : 'bg-gradient-to-r from-transparent via-[#0D47E3] to-transparent'
           }`}
         />

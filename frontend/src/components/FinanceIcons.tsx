@@ -1,6 +1,19 @@
 'use client';
 
 import { useId } from 'react';
+import {
+  ArrowLeftRight,
+  BarChart3,
+  BookOpen,
+  GitFork,
+  Headphones,
+  Layers,
+  LayoutDashboard,
+  NotebookPen,
+  ReceiptText,
+  Settings,
+  ShieldCheck,
+} from 'lucide-react';
 
 type SidebarIconName =
   | 'dashboard'
@@ -15,170 +28,40 @@ type SidebarIconName =
   | 'settings'
   | 'help';
 
+const SIDEBAR_ICON_MAP = {
+  dashboard: LayoutDashboard,
+  accounting: Layers,
+  journal: NotebookPen,
+  accounts: GitFork,
+  ledger: BookOpen,
+  transactions: ArrowLeftRight,
+  reports: BarChart3,
+  invoices: ReceiptText,
+  audit: ShieldCheck,
+  settings: Settings,
+  help: Headphones,
+} as const;
+
 /**
- * Smart duotone SVG icons for Finora sidebar & page headers.
- * Designed strictly within FINORA's neon-blue, sky-cyan, deep-navy, and crisp-white palette.
+ * Razor-sharp Lucide-based navigation icons for FINORA sidebar & page headers.
+ * Snaps cleanly to the 24x24 pixel grid with zero translucent blur.
  */
 export function SidebarFinanceIcon({
   name,
   active = false,
-  className = 'h-[19px] w-[19px]',
+  className = 'h-[18px] w-[18px]',
 }: {
   name: SidebarIconName;
   active?: boolean;
   className?: string;
 }) {
-  const uid = useId().replace(/:/g, '');
-  const gradId = `nav-grad-${name}-${uid}`;
-  const cTop = active ? '#FFFFFF' : '#E0F2FE';
-  const cBot = active ? '#BAE6FD' : '#38BDF8';
-
+  const Icon = SIDEBAR_ICON_MAP[name];
   return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="none"
-      shapeRendering="geometricPrecision"
-      className={className}
+    <Icon
+      className={`${className} ${active ? 'text-white' : 'text-[#DCEAFE]'}`}
+      strokeWidth={2.1}
       aria-hidden="true"
-    >
-      <defs>
-        <linearGradient id={gradId} x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stopColor={cTop} />
-          <stop offset="100%" stopColor={cBot} />
-        </linearGradient>
-      </defs>
-
-      {name === 'dashboard' && (
-        <>
-          <rect x="3" y="3" width="8" height="8" rx="2.2" fill={`url(#${gradId})`} />
-          <rect x="13" y="3" width="8" height="5" rx="1.8" fill={`url(#${gradId})`} opacity="0.68" />
-          <rect x="13" y="10" width="8" height="11" rx="2.2" fill={`url(#${gradId})`} opacity="0.92" />
-          <rect x="3" y="13" width="8" height="8" rx="2.2" fill={`url(#${gradId})`} opacity="0.68" />
-          <circle cx="17" cy="14" r="1.4" fill={active ? '#0D47E3' : '#061C42'} />
-        </>
-      )}
-
-      {name === 'accounting' && (
-        <>
-          <path d="M12 3L21 7.5L12 12L3 7.5L12 3Z" fill={`url(#${gradId})`} />
-          <path
-            d="M4.5 12L12 15.8L19.5 12"
-            stroke={`url(#${gradId})`}
-            strokeWidth="2.1"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-          <path
-            d="M4.5 16.5L12 20.3L19.5 16.5"
-            stroke={`url(#${gradId})`}
-            strokeWidth="2.1"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            opacity="0.72"
-          />
-        </>
-      )}
-
-      {name === 'journal' && (
-        <>
-          <rect x="4" y="3" width="14" height="18" rx="3" fill={`url(#${gradId})`} opacity="0.34" stroke={`url(#${gradId})`} strokeWidth="1.85" />
-          <path d="M8 8.5H14" stroke={`url(#${gradId})`} strokeWidth="1.95" strokeLinecap="round" />
-          <path d="M8 12.5H12" stroke={`url(#${gradId})`} strokeWidth="1.95" strokeLinecap="round" opacity="0.9" />
-          <circle cx="17.5" cy="16.5" r="4" fill={`url(#${gradId})`} />
-          <path d="M16 16.5H19M17.5 15V18" stroke={active ? '#0D47E3' : '#061C42'} strokeWidth="1.8" strokeLinecap="round" />
-        </>
-      )}
-
-      {name === 'accounts' && (
-        <>
-          <rect x="9" y="3" width="6" height="4.5" rx="1.5" fill={`url(#${gradId})`} />
-          <path d="M12 7.5V12M6 12H18M6 12V15M18 12V15" stroke={`url(#${gradId})`} strokeWidth="1.9" strokeLinecap="round" />
-          <rect x="3" y="15" width="6" height="5" rx="1.6" fill={`url(#${gradId})`} opacity="0.95" />
-          <rect x="15" y="15" width="6" height="5" rx="1.6" fill={`url(#${gradId})`} opacity="0.72" />
-        </>
-      )}
-
-      {name === 'ledger' && (
-        <>
-          <path d="M5 4.5C5 3.67 5.67 3 6.5 3H18.5C19.33 3 20 3.67 20 4.5V19.5C20 20.33 19.33 21 18.5 21H6.5C5.67 21 5 20.33 5 19.5V4.5Z" fill={`url(#${gradId})`} opacity="0.34" stroke={`url(#${gradId})`} strokeWidth="1.85" />
-          <path d="M8.5 3V21" stroke={`url(#${gradId})`} strokeWidth="1.85" />
-          <path d="M12 8.5H16.5M12 12H16.5M12 15.5H14.5" stroke={`url(#${gradId})`} strokeWidth="1.85" strokeLinecap="round" />
-        </>
-      )}
-
-      {name === 'transactions' && (
-        <>
-          <rect x="2.5" y="4" width="19" height="16" rx="4" fill={`url(#${gradId})`} opacity="0.32" stroke={`url(#${gradId})`} strokeWidth="1.85" />
-          <path d="M7.5 10H16.5L14 7.5" stroke={`url(#${gradId})`} strokeWidth="1.95" strokeLinecap="round" strokeLinejoin="round" />
-          <path d="M16.5 14.5H7.5L10 17" stroke={`url(#${gradId})`} strokeWidth="1.95" strokeLinecap="round" strokeLinejoin="round" />
-        </>
-      )}
-
-      {name === 'reports' && (
-        <>
-          <rect x="3" y="4" width="18" height="16" rx="3.2" fill={`url(#${gradId})`} opacity="0.32" stroke={`url(#${gradId})`} strokeWidth="1.85" />
-          <rect x="6.5" y="13" width="2.6" height="4" rx="1" fill={`url(#${gradId})`} opacity="0.78" />
-          <rect x="10.7" y="10" width="2.6" height="7" rx="1" fill={`url(#${gradId})`} opacity="0.92" />
-          <rect x="14.9" y="7.5" width="2.6" height="9.5" rx="1" fill={`url(#${gradId})`} />
-        </>
-      )}
-
-      {name === 'invoices' && (
-        <>
-          <path
-            d="M6 3.5H14.5L18.5 7.5V20.5L15.7 18.8L13 20.5L10.3 18.8L7.5 20.5L6 19.5V3.5Z"
-            fill={`url(#${gradId})`}
-            opacity="0.32"
-            stroke={`url(#${gradId})`}
-            strokeWidth="1.85"
-            strokeLinejoin="round"
-          />
-          <path d="M9.5 9.5H15M9.5 13H13.5" stroke={`url(#${gradId})`} strokeWidth="1.85" strokeLinecap="round" />
-          <circle cx="15" cy="15" r="2" fill={`url(#${gradId})`} />
-        </>
-      )}
-
-      {name === 'audit' && (
-        <>
-          <path
-            d="M12 2.8L19.5 5.8V11.4C19.5 16.1 16.3 19.8 12 21.2C7.7 19.8 4.5 16.1 4.5 11.4V5.8L12 2.8Z"
-            fill={`url(#${gradId})`}
-            opacity="0.34"
-            stroke={`url(#${gradId})`}
-            strokeWidth="1.85"
-            strokeLinejoin="round"
-          />
-          <path
-            d="M9 12.2L11.2 14.4L15.4 9.8"
-            stroke={`url(#${gradId})`}
-            strokeWidth="2.1"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-        </>
-      )}
-
-      {name === 'settings' && (
-        <>
-          <circle cx="12" cy="12" r="7.5" fill={`url(#${gradId})`} opacity="0.34" stroke={`url(#${gradId})`} strokeWidth="1.9" strokeDasharray="3.2 2.2" />
-          <circle cx="12" cy="12" r="3.4" fill={`url(#${gradId})`} />
-        </>
-      )}
-
-      {name === 'help' && (
-        <>
-          <path
-            d="M4.5 12.5C4.5 8.1 7.9 4.5 12 4.5C16.1 4.5 19.5 8.1 19.5 12.5"
-            stroke={`url(#${gradId})`}
-            strokeWidth="2.1"
-            strokeLinecap="round"
-          />
-          <rect x="3.5" y="12" width="3.5" height="6" rx="1.6" fill={`url(#${gradId})`} />
-          <rect x="17" y="12" width="3.5" height="6" rx="1.6" fill={`url(#${gradId})`} />
-          <path d="M18.5 18C18.5 19.6 16.6 20.5 13.5 20.5" stroke={`url(#${gradId})`} strokeWidth="1.9" strokeLinecap="round" />
-        </>
-      )}
-    </svg>
+    />
   );
 }
 
