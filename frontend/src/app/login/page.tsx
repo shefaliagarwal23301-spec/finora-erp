@@ -9,9 +9,9 @@ import { z } from 'zod';
 import { ArrowRight, Building2, Phone, Sparkles, X } from 'lucide-react';
 import { apiFetch } from '@/lib/api';
 import { demoMode, supabaseConfigured, useAuth } from '@/lib/auth';
-import { AuthBackdrop, AuthIllustration } from '@/components/AuthIllustration';
+import { AuthBackdrop } from '@/components/AuthIllustration';
 import { FinoraLogo } from '@/components/FinoraLogo';
-import { SidebarFinanceIcon } from '@/components/FinanceIcons';
+import { LoginShowcaseAnimated } from '@/components/LoginShowcaseAnimated';
 import { Alert, PasswordInput, Spinner } from '@/components/ui';
 
 interface DevAccount {
@@ -138,40 +138,8 @@ export default function LoginPage() {
   return (
     <AuthBackdrop className="lg:h-screen lg:overflow-hidden">
       <div className="mx-auto grid min-h-screen max-w-6xl items-center gap-6 px-4 py-5 sm:px-8 lg:h-screen lg:grid-cols-[1fr_488px] lg:gap-10 lg:py-0">
-        {/* Left FINORA Split-Screen Brand Showcase */}
-        <div className="hidden flex-col items-center text-center lg:flex">
-          <Link href="/" className="transition hover:scale-[1.02]">
-            <FinoraLogo variant="dark" size="sm" />
-          </Link>
-
-          <h1 className="mt-3.5 text-[28px] xl:text-[31px] font-extrabold leading-[1.14] tracking-tight text-white">
-            Smarter Finance.{' '}
-            <span className="bg-gradient-to-r from-[#E0F2FE] via-[#38BDF8] to-[#60A5FA] bg-clip-text text-transparent">
-              Stronger Business.
-            </span>
-          </h1>
-
-          <div className="mt-3 w-full">
-            <div className="mx-auto max-w-[345px] xl:max-w-[375px]">
-              <AuthIllustration mode="login" />
-            </div>
-          </div>
-
-          <div className="mt-3 flex flex-wrap items-center justify-center gap-2">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-sky-400/35 bg-white/[0.08] px-3 py-1 text-[11px] font-semibold text-white backdrop-blur-md">
-              <SidebarFinanceIcon name="journal" active className="h-3.5 w-3.5" />
-              Double-Entry Ledger
-            </span>
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-sky-400/35 bg-white/[0.08] px-3 py-1 text-[11px] font-semibold text-white backdrop-blur-md">
-              <SidebarFinanceIcon name="invoices" active className="h-3.5 w-3.5" />
-              GST Tax Invoicing
-            </span>
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-sky-400/35 bg-white/[0.08] px-3 py-1 text-[11px] font-semibold text-white backdrop-blur-md">
-              <SidebarFinanceIcon name="reports" active className="h-3.5 w-3.5" />
-              Live Financial Reports
-            </span>
-          </div>
-        </div>
+        {/* Left FINORA 3D Animated Financial Showcase */}
+        <LoginShowcaseAnimated />
 
         {/* Right Clean White Login Card — Compact 100vh Fit */}
         <div className="mx-auto w-full max-w-[488px]">
