@@ -95,6 +95,7 @@ export function LoginShowcaseAnimated() {
   const uid = useId().replace(/:/g, '');
   const prefersReduced = Boolean(useReducedMotion());
   const [soundEnabled, setSoundEnabled] = useState(true);
+  const [awaitingAudio, setAwaitingAudio] = useState(false);
   const [animCycle, setAnimCycle] = useState(0);
   const unlockedRef = useRef(false);
 
@@ -107,24 +108,35 @@ export function LoginShowcaseAnimated() {
     if (prefersReduced) return;
 
     let cancelled = false;
+    let cleanups: (() => void) | null = null;
+
     playFinoraIntroSounds(false).then((played) => {
       if (cancelled) return;
       if (played) {
         unlockedRef.current = true;
+        setAwaitingAudio(false);
         return;
       }
-      // Browser blocked cold autoplay: unlock quietly on first interaction
+      setAwaitingAudio(true);
+      // Chrome blocks audio until first click/tap: replay 3D stage + full coin sound on first interaction
       const onFirstGesture = () => {
         if (unlockedRef.current || cancelled) return;
         unlockedRef.current = true;
-        playSingleCoinClink();
+        setAwaitingAudio(false);
+        setAnimCycle((c) => c + 1);
+        playFinoraIntroSounds(false);
       };
       window.addEventListener('pointerdown', onFirstGesture, { once: true });
       window.addEventListener('keydown', onFirstGesture, { once: true });
+      cleanups = () => {
+        window.removeEventListener('pointerdown', onFirstGesture);
+        window.removeEventListener('keydown', onFirstGesture);
+      };
     });
 
     return () => {
       cancelled = true;
+      cleanups?.();
     };
   }, [prefersReduced]);
 
@@ -134,6 +146,7 @@ export function LoginShowcaseAnimated() {
     window.localStorage.setItem('finora_sound_muted', next ? '0' : '1');
     if (next && !prefersReduced) {
       unlockedRef.current = true;
+      setAwaitingAudio(false);
       setAnimCycle((c) => c + 1);
       playFinoraIntroSounds(false);
     }
@@ -146,6 +159,7 @@ export function LoginShowcaseAnimated() {
       window.localStorage.setItem('finora_sound_muted', '0');
     }
     unlockedRef.current = true;
+    setAwaitingAudio(false);
     setAnimCycle((c) => c + 1);
     playFinoraIntroSounds(false);
   }
@@ -592,11 +606,15 @@ export function LoginShowcaseAnimated() {
           <button
             type="button"
             onClick={handleReplayWithSound}
-            className="inline-flex items-center gap-1.5 rounded-full border border-[#1E3A8A]/80 bg-[#071D4E]/80 px-2.5 py-1 text-[10.5px] font-semibold text-sky-200 transition hover:-translate-y-0.5 hover:border-[#38BDF8]/60 hover:text-white"
+            className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-[10.5px] font-semibold transition hover:-translate-y-0.5 hover:text-white ${
+              awaitingAudio
+                ? 'border-[#38BDF8]/80 bg-[#0D47E3]/70 text-white shadow-[0_0_16px_-4px_rgba(56,189,248,0.75)]'
+                : 'border-[#1E3A8A]/80 bg-[#071D4E]/80 text-sky-200 hover:border-[#38BDF8]/60'
+            }`}
             title="Replay 3D animation with coin & chime sound effects"
           >
             <RotateCcw className="h-3 w-3 text-[#38BDF8]" />
-            <span>Replay Intro</span>
+            <span>{awaitingAudio ? 'Play Coin Sound & Intro' : 'Replay Intro'}</span>
           </button>
         </div>
       )}

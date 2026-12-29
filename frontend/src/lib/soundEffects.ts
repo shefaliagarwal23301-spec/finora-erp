@@ -1,8 +1,9 @@
 'use client';
 
 let sharedCtx: AudioContext | null = null;
+let masterGain: GainNode | null = null;
 
-function getAudioContext(): AudioContext | null {
+function getAudioNodes(): { ctx: AudioContext; out: AudioNode } | null {
   if (typeof window === 'undefined') return null;
   const AudioCtx =
     window.AudioContext ||
@@ -10,67 +11,74 @@ function getAudioContext(): AudioContext | null {
   if (!AudioCtx) return null;
   if (!sharedCtx) {
     sharedCtx = new AudioCtx();
+    const comp = sharedCtx.createDynamicsCompressor();
+    comp.threshold.value = -12;
+    comp.ratio.value = 4;
+    masterGain = sharedCtx.createGain();
+    masterGain.gain.value = 0.85;
+    masterGain.connect(comp);
+    comp.connect(sharedCtx.destination);
   }
-  return sharedCtx;
+  return { ctx: sharedCtx, out: masterGain ?? sharedCtx.destination };
 }
 
-/** Synthesizes a crisp metallic coin-stack clink at `when` (AudioContext seconds). */
-function scheduleCoinClink(ctx: AudioContext, when: number, pitch = 1): void {
-  const freqs = [2480 * pitch, 3920 * pitch, 5840 * pitch];
-  const gains = [0.045, 0.03, 0.014];
+/** Synthesizes a crisp, unmistakable metallic coin-stack clink at `when`. */
+function scheduleCoinClink(ctx: AudioContext, out: AudioNode, when: number, pitch = 1): void {
+  const freqs = [2150 * pitch, 3420 * pitch, 5180 * pitch];
+  const gains = [0.22, 0.16, 0.08];
 
   freqs.forEach((freq, idx) => {
     const osc = ctx.createOscillator();
     const gain = ctx.createGain();
     osc.type = idx === 0 ? 'sine' : 'triangle';
     osc.frequency.setValueAtTime(freq, when);
-    osc.frequency.exponentialRampToValueAtTime(freq * 0.985, when + 0.09);
+    osc.frequency.exponentialRampToValueAtTime(freq * 0.985, when + 0.14);
 
     gain.gain.setValueAtTime(0.0001, when);
     gain.gain.linearRampToValueAtTime(gains[idx], when + 0.004);
-    gain.gain.exponentialRampToValueAtTime(0.0001, when + 0.11);
+    gain.gain.exponentialRampToValueAtTime(0.0001, when + 0.16);
 
     osc.connect(gain);
-    gain.connect(ctx.destination);
+    gain.connect(out);
     osc.start(when);
-    osc.stop(when + 0.12);
+    osc.stop(when + 0.17);
   });
 }
 
-/** Synthesizes a gentle 3D Rupee drop & crystal bounce chime at `when`. */
-function scheduleRupeeChime(ctx: AudioContext, when: number): void {
-  // Subtle warm drop thud
+/** Synthesizes a crisp 3D Rupee drop pop + crystal bell bounce chime at `when`. */
+function scheduleRupeeChime(ctx: AudioContext, out: AudioNode, when: number): void {
+  // Warm drop thud
   const sub = ctx.createOscillator();
   const subGain = ctx.createGain();
   sub.type = 'sine';
-  sub.frequency.setValueAtTime(210, when);
-  sub.frequency.exponentialRampToValueAtTime(88, when + 0.09);
+  sub.frequency.setValueAtTime(240, when);
+  sub.frequency.exponentialRampToValueAtTime(92, when + 0.11);
   subGain.gain.setValueAtTime(0.0001, when);
-  subGain.gain.linearRampToValueAtTime(0.045, when + 0.008);
-  subGain.gain.exponentialRampToValueAtTime(0.0001, when + 0.12);
+  subGain.gain.linearRampToValueAtTime(0.24, when + 0.008);
+  subGain.gain.exponentialRampToValueAtTime(0.0001, when + 0.14);
   sub.connect(subGain);
-  subGain.connect(ctx.destination);
+  subGain.connect(out);
   sub.start(when);
-  sub.stop(when + 0.13);
+  sub.stop(when + 0.15);
 
-  // Crystal resonant bell
+  // Bright crystal bell chord
   [1318.5, 1975.5].forEach((freq, i) => {
     const osc = ctx.createOscillator();
     const gain = ctx.createGain();
     osc.type = 'sine';
-    osc.frequency.setValueAtTime(freq, when + i * 0.05);
-    gain.gain.setValueAtTime(0.0001, when + i * 0.05);
-    gain.gain.linearRampToValueAtTime(0.032, when + i * 0.05 + 0.01);
-    gain.gain.exponentialRampToValueAtTime(0.0001, when + i * 0.05 + 0.34);
+    osc.frequency.setValueAtTime(freq, when + i * 0.055);
+    gain.gain.setValueAtTime(0.0001, when + i * 0.055);
+    gain.gain.linearRampToValueAtTime(0.18, when + i * 0.055 + 0.01);
+    gain.gain.exponentialRampToValueAtTime(0.0001, when + i * 0.055 + 0.42);
     osc.connect(gain);
-    gain.connect(ctx.destination);
-    osc.start(when + i * 0.05);
-    osc.stop(when + i * 0.05 + 0.36);
+    gain.connect(out);
+    osc.start(when + i * 0.055);
+    osc.stop(when + i * 0.055 + 0.44);
   });
 }
 
-/** Synthesizes a smooth ascending FinTech growth shimmer. */
-function scheduleGrowthShimmer(ctx: AudioContext, when: number): void {
+/** Synthesizes a smooth ascending FinTech growth arpeggio shimmer. */
+function scheduleGrowthShimmer(ctx: AudioContext, out: AudioNode, when: number): void {
   const notes = [523.25, 659.25, 783.99, 1046.5];
   notes.forEach((freq, idx) => {
     const start = when + idx * 0.09;
@@ -79,12 +87,12 @@ function scheduleGrowthShimmer(ctx: AudioContext, when: number): void {
     osc.type = 'sine';
     osc.frequency.setValueAtTime(freq, start);
     gain.gain.setValueAtTime(0.0001, start);
-    gain.gain.linearRampToValueAtTime(0.022, start + 0.02);
-    gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.28);
+    gain.gain.linearRampToValueAtTime(0.12, start + 0.02);
+    gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.32);
     osc.connect(gain);
-    gain.connect(ctx.destination);
+    gain.connect(out);
     osc.start(start);
-    osc.stop(start + 0.3);
+    osc.stop(start + 0.34);
   });
 }
 
@@ -94,8 +102,9 @@ function scheduleGrowthShimmer(ctx: AudioContext, when: number): void {
  * Returns `true` if audio played immediately, `false` if browser autoplay is blocked.
  */
 export async function playFinoraIntroSounds(immediate = false): Promise<boolean> {
-  const ctx = getAudioContext();
-  if (!ctx) return false;
+  const nodes = getAudioNodes();
+  if (!nodes) return false;
+  const { ctx, out } = nodes;
 
   if (ctx.state === 'suspended') {
     try {
@@ -112,24 +121,25 @@ export async function playFinoraIntroSounds(immediate = false): Promise<boolean>
   const offset = immediate ? 0 : 0.45;
 
   // Growth arrow ascending shimmer
-  scheduleGrowthShimmer(ctx, base + (immediate ? 0.08 : 0.48));
+  scheduleGrowthShimmer(ctx, out, base + (immediate ? 0.05 : 0.48));
 
   // Silver & gold coin clinks synced with stacking coins
-  const clinkOffsets = [0.16, 0.24, 0.32, 0.4, 0.48, 0.56];
+  const clinkOffsets = [0.14, 0.23, 0.32, 0.41, 0.5, 0.59, 0.68];
   clinkOffsets.forEach((dt, i) => {
-    scheduleCoinClink(ctx, base + (immediate ? dt : offset + dt), 0.96 + i * 0.045);
+    scheduleCoinClink(ctx, out, base + (immediate ? dt : offset + dt), 0.94 + i * 0.045);
   });
 
   // 3D Rupee drop & bounce chime
-  scheduleRupeeChime(ctx, base + (immediate ? 0.34 : 0.72));
+  scheduleRupeeChime(ctx, out, base + (immediate ? 0.36 : 0.72));
 
   return true;
 }
 
 /** Plays a quick single coin clink for interactive feedback. */
 export async function playSingleCoinClink(): Promise<void> {
-  const ctx = getAudioContext();
-  if (!ctx) return;
+  const nodes = getAudioNodes();
+  if (!nodes) return;
+  const { ctx, out } = nodes;
   if (ctx.state === 'suspended') {
     try {
       await ctx.resume();
@@ -138,5 +148,5 @@ export async function playSingleCoinClink(): Promise<void> {
     }
   }
   if (ctx.state !== 'running') return;
-  scheduleCoinClink(ctx, ctx.currentTime + 0.01, 1.05);
+  scheduleCoinClink(ctx, out, ctx.currentTime + 0.01, 1.04);
 }
