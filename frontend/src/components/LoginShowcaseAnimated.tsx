@@ -1,11 +1,12 @@
 'use client';
 
 import Link from 'next/link';
-import { useId, type MouseEvent } from 'react';
+import { useEffect, useId, useRef, useState, type MouseEvent } from 'react';
 import { motion, useMotionValue, useReducedMotion, useSpring, useTransform } from 'framer-motion';
-import { Landmark, Lock, ShieldCheck, TrendingUp } from 'lucide-react';
+import { Landmark, Lock, RotateCcw, ShieldCheck, TrendingUp, Volume2, VolumeX } from 'lucide-react';
 import { FinoraLogo } from '@/components/FinoraLogo';
 import { SidebarFinanceIcon } from '@/components/FinanceIcons';
+import { playFinoraIntroSounds, playSingleCoinClink } from '@/lib/soundEffects';
 
 const FEATURE_BADGES = [
   { label: 'Double-Entry Ledger', icon: 'journal' as const },
@@ -93,6 +94,61 @@ function CoinStack({
 export function LoginShowcaseAnimated() {
   const uid = useId().replace(/:/g, '');
   const prefersReduced = Boolean(useReducedMotion());
+  const [soundEnabled, setSoundEnabled] = useState(true);
+  const [animCycle, setAnimCycle] = useState(0);
+  const unlockedRef = useRef(false);
+
+  useEffect(() => {
+    const muted = typeof window !== 'undefined' && window.localStorage.getItem('finora_sound_muted') === '1';
+    if (muted) {
+      setSoundEnabled(false);
+      return;
+    }
+    if (prefersReduced) return;
+
+    let cancelled = false;
+    playFinoraIntroSounds(false).then((played) => {
+      if (cancelled) return;
+      if (played) {
+        unlockedRef.current = true;
+        return;
+      }
+      // Browser blocked cold autoplay: unlock quietly on first interaction
+      const onFirstGesture = () => {
+        if (unlockedRef.current || cancelled) return;
+        unlockedRef.current = true;
+        playSingleCoinClink();
+      };
+      window.addEventListener('pointerdown', onFirstGesture, { once: true });
+      window.addEventListener('keydown', onFirstGesture, { once: true });
+    });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [prefersReduced]);
+
+  function handleToggleSound() {
+    const next = !soundEnabled;
+    setSoundEnabled(next);
+    window.localStorage.setItem('finora_sound_muted', next ? '0' : '1');
+    if (next && !prefersReduced) {
+      unlockedRef.current = true;
+      setAnimCycle((c) => c + 1);
+      playFinoraIntroSounds(false);
+    }
+  }
+
+  function handleReplayWithSound() {
+    if (prefersReduced) return;
+    if (!soundEnabled) {
+      setSoundEnabled(true);
+      window.localStorage.setItem('finora_sound_muted', '0');
+    }
+    unlockedRef.current = true;
+    setAnimCycle((c) => c + 1);
+    playFinoraIntroSounds(false);
+  }
 
   // 60fps mouse-driven 3D parallax (zero React state re-renders)
   const mouseX = useMotionValue(0);
@@ -165,6 +221,7 @@ export function LoginShowcaseAnimated() {
 
       {/* 3–7. Layered 3D Mouse-Responsive Financial Stage */}
       <motion.div
+        key={animCycle}
         className="relative mt-2.5 w-full max-w-[390px] xl:max-w-[420px]"
         style={{ rotateX, rotateY, transformStyle: 'preserve-3d' }}
       >
@@ -504,7 +561,7 @@ export function LoginShowcaseAnimated() {
       <div className="mt-3 flex flex-wrap items-center justify-center gap-2">
         {FEATURE_BADGES.map((badge, idx) => (
           <motion.span
-            key={badge.label}
+            key={`${animCycle}-${badge.label}`}
             initial={prefersReduced ? false : { opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{
@@ -519,6 +576,30 @@ export function LoginShowcaseAnimated() {
           </motion.span>
         ))}
       </div>
+
+      {/* Subtle Sound & Replay Controls */}
+      {!prefersReduced && (
+        <div className="mt-2.5 flex items-center justify-center gap-2">
+          <button
+            type="button"
+            onClick={handleToggleSound}
+            className="inline-flex items-center gap-1.5 rounded-full border border-[#1E3A8A]/80 bg-[#071D4E]/80 px-2.5 py-1 text-[10.5px] font-semibold text-sky-200 transition hover:-translate-y-0.5 hover:border-[#38BDF8]/60 hover:text-white"
+            title={soundEnabled ? 'Mute coin & animation sounds' : 'Enable coin & animation sounds'}
+          >
+            {soundEnabled ? <Volume2 className="h-3 w-3 text-[#38BDF8]" /> : <VolumeX className="h-3 w-3 text-slate-400" />}
+            <span>{soundEnabled ? 'Sound On' : 'Sound Muted'}</span>
+          </button>
+          <button
+            type="button"
+            onClick={handleReplayWithSound}
+            className="inline-flex items-center gap-1.5 rounded-full border border-[#1E3A8A]/80 bg-[#071D4E]/80 px-2.5 py-1 text-[10.5px] font-semibold text-sky-200 transition hover:-translate-y-0.5 hover:border-[#38BDF8]/60 hover:text-white"
+            title="Replay 3D animation with coin & chime sound effects"
+          >
+            <RotateCcw className="h-3 w-3 text-[#38BDF8]" />
+            <span>Replay Intro</span>
+          </button>
+        </div>
+      )}
     </div>
   );
 }

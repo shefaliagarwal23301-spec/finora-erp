@@ -71,9 +71,12 @@ function JournalListPage() {
           canWrite && (
             <Link
               href="/journal/new"
-              className="btn-primary !transition-all !duration-200 hover:!-translate-y-0.5 hover:shadow-[0_12px_26px_-6px_rgba(13,71,227,0.65)]"
+              className="group inline-flex h-10 items-center gap-2 rounded-xl border border-[#1D74FF]/50 bg-gradient-to-r from-[#061C42] via-[#0B3480] to-[#0D47E3] px-4 text-[13px] font-bold text-white shadow-[0_10px_22px_-6px_rgba(6,28,66,0.55)] transition-all duration-200 ease-out hover:-translate-y-1 hover:shadow-[0_14px_28px_-6px_rgba(13,71,227,0.65)] hover:brightness-110 active:translate-y-0"
             >
-              <Plus className="h-4 w-4" /> New Entry
+              <span className="flex h-5 w-5 items-center justify-center rounded-md bg-white/15 transition-transform duration-200 group-hover:rotate-90">
+                <Plus className="h-3.5 w-3.5" strokeWidth={2.6} />
+              </span>
+              <span className="transition-transform duration-200 group-hover:-translate-y-0.5">New Entry</span>
             </Link>
           )
         }
@@ -177,7 +180,8 @@ function JournalListPage() {
             />
             Hide reversed
           </label>
-          <span className="inline-flex items-center rounded-full border border-[#CFE2FF] bg-white px-3 py-1 text-[11px] font-bold text-[#0D47E3] sm:ml-auto">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-[#1E3A8A] bg-[#061C42] px-3.5 py-1 text-[11.5px] font-bold text-white shadow-xs sm:ml-auto">
+            <span className="h-1.5 w-1.5 rounded-full bg-[#38BDF8]" />
             {query.data ? `${query.data.pagination.total} entries` : '—'}
           </span>
         </div>
