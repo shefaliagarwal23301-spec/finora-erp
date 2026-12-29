@@ -11,6 +11,7 @@ import {
   LogOut,
   Menu,
   Search,
+  Settings,
   UserCircle2,
   X,
 } from 'lucide-react';
@@ -383,7 +384,26 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   );
 
   return (
-    <div className="min-h-screen bg-[#F3F8FF] text-[#0B1E47]">
+    <div className="relative min-h-screen bg-gradient-to-br from-[#F3F6FB] via-[#EDF2F9] to-[#E4ECF7] text-[#0B1E47]">
+      {/* Subtle enterprise abstract geometric detailing behind content */}
+      <svg
+        viewBox="0 0 1200 800"
+        preserveAspectRatio="xMidYMid slice"
+        className="pointer-events-none fixed inset-0 z-0 h-full w-full lg:left-[232px]"
+        aria-hidden="true"
+      >
+        <defs>
+          <pattern id="finoraGeoGrid" width="64" height="64" patternUnits="userSpaceOnUse">
+            <path d="M 64 0 L 0 0 0 64" fill="none" stroke="#0D47E3" strokeOpacity="0.032" strokeWidth="1" />
+          </pattern>
+        </defs>
+        <rect width="1200" height="800" fill="url(#finoraGeoGrid)" />
+        <circle cx="1040" cy="120" r="240" fill="none" stroke="#1D74FF" strokeOpacity="0.06" strokeWidth="1.2" />
+        <circle cx="1040" cy="120" r="160" fill="none" stroke="#061C42" strokeOpacity="0.045" strokeWidth="1" />
+        <path d="M 0 680 L 420 460 L 1200 760" fill="none" stroke="#0D47E3" strokeOpacity="0.045" strokeWidth="1.2" />
+        <polygon points="880,620 960,570 1040,620 960,670" fill="#1D74FF" fillOpacity="0.025" stroke="#0D47E3" strokeOpacity="0.05" strokeWidth="1" />
+      </svg>
+
       {/* Fixed Left Sidebar (Desktop) */}
       <aside className="fixed inset-y-0 left-0 z-30 hidden w-[232px] lg:block shadow-xl">
         {sidebarContent}
@@ -474,17 +494,18 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               </div>
             </div>
 
-            {/* Right Controls: Notification Bell + User Avatar Dropdown */}
-            <div className="flex items-center gap-3 sm:gap-4">
+            {/* Right Controls: Notification Bell + Settings Gear + User Avatar Dropdown */}
+            <div className="flex items-center gap-2.5 sm:gap-3">
               {/* Notification Bell */}
               <div ref={notifRef} className="relative">
                 <button
                   type="button"
                   aria-label="Notifications"
+                  title="Notifications"
                   onClick={() => setNotifOpen((v) => !v)}
-                  className="relative flex h-10 w-10 items-center justify-center rounded-full bg-white/80 text-[#0B1E47] border border-[#DCE8FA] transition hover:bg-white hover:shadow-sm"
+                  className="relative flex h-10 w-10 items-center justify-center rounded-full bg-white/85 text-[#0B1E47] border border-[#DCE8FA] transition hover:border-[#B6D4FE] hover:bg-white hover:text-[#0D47E3] hover:shadow-xs"
                 >
-                  <Bell className="h-[19px] w-[19px]" />
+                  <Bell className="h-[18px] w-[18px]" />
                   {notifCount > 0 && (
                     <span className="absolute -right-0.5 -top-0.5 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-[#EF4444] px-1 text-[10px] font-bold text-white shadow">
                       {notifCount}
@@ -523,6 +544,20 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                   </div>
                 )}
               </div>
+
+              {/* Settings Gear Icon immediately beside Notifications */}
+              <Link
+                href="/settings/company"
+                aria-label="Settings"
+                title="Workspace Settings"
+                className={`flex h-10 w-10 items-center justify-center rounded-full border transition ${
+                  pathname.startsWith('/settings')
+                    ? 'border-[#0D47E3] bg-[#EEF4FF] text-[#0D47E3] shadow-xs'
+                    : 'border-[#DCE8FA] bg-white/85 text-[#0B1E47] hover:border-[#B6D4FE] hover:bg-white hover:text-[#0D47E3] hover:shadow-xs'
+                }`}
+              >
+                <Settings className="h-[18px] w-[18px]" />
+              </Link>
 
               <div className="hidden h-7 w-px bg-[#D8E5F8] sm:block" />
 
@@ -603,7 +638,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         </header>
 
         {/* Page Content */}
-        <main className="mx-auto w-full max-w-[1440px] flex-1 px-4 py-6 sm:px-7">
+        <main className="relative z-10 mx-auto w-full max-w-[1440px] flex-1 px-4 py-5 sm:px-7">
           {children}
         </main>
       </div>
