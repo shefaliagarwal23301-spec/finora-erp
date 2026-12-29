@@ -152,7 +152,7 @@ export default function LoginPage() {
                 <FinoraLogo size="sm" showSubtitle={false} />
               </Link>
 
-              <h2 className="mt-2.5 text-[20px] font-bold tracking-tight text-[#081C42]">
+              <h2 className="mt-2 text-[20px] font-bold tracking-tight text-[#081C42] transition-transform duration-200 hover:-translate-y-0.5 cursor-default">
                 Login to Your Account
               </h2>
 
@@ -216,7 +216,10 @@ export default function LoginPage() {
                   />
                   <span>Remember Me</span>
                 </label>
-                <Link href="/forgot-password" className="font-semibold text-[#0D66F5] hover:text-[#061C42] hover:underline">
+                <Link
+                  href="/forgot-password"
+                  className="inline-block font-semibold text-[#0D66F5] transition-all duration-150 hover:-translate-y-0.5 hover:text-[#061C42] hover:underline"
+                >
                   Forgot Password?
                 </Link>
               </div>
@@ -232,17 +235,22 @@ export default function LoginPage() {
               <button
                 type="submit"
                 disabled={isSubmitting || (!supabaseConfigured && !demoMode)}
-                className="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#061C42] via-[#0D47E3] to-[#1D74FF] px-4 py-2.5 text-[13.5px] font-bold text-white shadow-[0_8px_20px_-6px_rgba(13,71,227,0.5)] transition hover:brightness-110 disabled:opacity-50"
+                className="group flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#061C42] via-[#0D47E3] to-[#1D74FF] px-4 py-2.5 text-[13.5px] font-bold text-white shadow-[0_8px_20px_-6px_rgba(13,71,227,0.5)] transition-all duration-200 ease-out hover:-translate-y-1 hover:shadow-[0_14px_28px_-6px_rgba(13,71,227,0.65)] hover:brightness-110 active:translate-y-0 disabled:opacity-50"
               >
                 {isSubmitting && <Spinner />}
-                <span>Log in</span>
+                <span className="inline-block transition-transform duration-200 group-hover:-translate-y-0.5">
+                  Log in
+                </span>
               </button>
             </form>
 
             {/* Sign Up + Compact Social Row */}
             <p className="mt-2.5 text-center text-[12px] text-slate-600">
               Don&apos;t have an account?{' '}
-              <Link href="/register" className="font-semibold text-[#0D66F5] hover:text-[#061C42] hover:underline">
+              <Link
+                href="/register"
+                className="inline-block font-semibold text-[#0D66F5] transition-all duration-150 hover:-translate-y-0.5 hover:text-[#061C42] hover:underline"
+              >
                 Sign Up
               </Link>
             </p>
@@ -253,15 +261,15 @@ export default function LoginPage() {
               <div className="h-px flex-1 bg-slate-200" />
             </div>
 
-            <div className="flex items-center justify-center gap-2.5">
+            <div className="flex items-center justify-center gap-3">
               <button
                 type="button"
                 onClick={handlePhoneIconClick}
                 aria-label="Log in with Phone Number"
                 title="Log in with Phone Number"
-                className="flex h-8 w-8 items-center justify-center rounded-full border border-slate-200 bg-white text-[#081C42] transition hover:border-[#0D47E3] hover:bg-[#F3F8FF] hover:text-[#0D47E3]"
+                className="flex h-9 w-9 items-center justify-center rounded-full border border-slate-200 bg-white text-[#081C42] shadow-xs transition-all duration-200 ease-out hover:-translate-y-1.5 hover:scale-105 hover:border-[#0D47E3] hover:bg-[#F3F8FF] hover:text-[#0D47E3] hover:shadow-[0_10px_20px_-6px_rgba(13,71,227,0.38)] active:translate-y-0"
               >
-                <Phone className="h-3.5 w-3.5" strokeWidth={2.2} />
+                <Phone className="h-4 w-4" strokeWidth={2.2} />
               </button>
 
               <button
@@ -270,10 +278,10 @@ export default function LoginPage() {
                 disabled={oauthLoading !== null}
                 aria-label="Log in with Google"
                 title="Log in with Google"
-                className="flex h-8 w-8 items-center justify-center rounded-full border border-slate-200 bg-white transition hover:border-[#0D47E3] hover:bg-[#F3F8FF] disabled:opacity-50"
+                className="flex h-9 w-9 items-center justify-center rounded-full border border-slate-200 bg-white shadow-xs transition-all duration-200 ease-out hover:-translate-y-1.5 hover:scale-105 hover:border-[#0D47E3] hover:bg-[#F3F8FF] hover:shadow-[0_10px_20px_-6px_rgba(13,71,227,0.38)] active:translate-y-0 disabled:opacity-50"
               >
                 {oauthLoading === 'google' ? (
-                  <Spinner className="h-3.5 w-3.5" />
+                  <Spinner className="h-4 w-4" />
                 ) : (
                   <svg viewBox="0 0 24 24" className="h-4 w-4" aria-hidden="true">
                     <path
@@ -302,10 +310,10 @@ export default function LoginPage() {
                 disabled={oauthLoading !== null}
                 aria-label="Log in with Apple"
                 title="Log in with Apple"
-                className="flex h-8 w-8 items-center justify-center rounded-full border border-slate-200 bg-white text-[#081C42] transition hover:border-[#0D47E3] hover:bg-[#F3F8FF] disabled:opacity-50"
+                className="flex h-9 w-9 items-center justify-center rounded-full border border-slate-200 bg-white text-[#081C42] shadow-xs transition-all duration-200 ease-out hover:-translate-y-1.5 hover:scale-105 hover:border-[#0D47E3] hover:bg-[#F3F8FF] hover:shadow-[0_10px_20px_-6px_rgba(13,71,227,0.38)] active:translate-y-0 disabled:opacity-50"
               >
                 {oauthLoading === 'apple' ? (
-                  <Spinner className="h-3.5 w-3.5" />
+                  <Spinner className="h-4 w-4" />
                 ) : (
                   <svg viewBox="0 0 24 24" fill="currentColor" className="h-4 w-4" aria-hidden="true">
                     <path d="M16.365 1.43c0 1.14-.493 2.27-1.177 3.08-.744.9-1.99 1.57-2.987 1.57-.12 0-.23-.02-.3-.03-.01-.06-.04-.22-.04-.39 0-1.15.572-2.27 1.206-2.98.804-.94 2.142-1.64 3.248-1.68.03.13.05.28.05.43zm4.565 15.71c-.03.07-.463 1.58-1.518 3.12-.945 1.34-1.94 2.71-3.43 2.71-1.517 0-1.9-.88-3.63-.88-1.698 0-2.302.91-3.67.91-1.377 0-2.332-1.26-3.428-2.8-1.287-1.82-2.323-4.63-2.323-7.28 0-4.28 2.797-6.55 5.552-6.55 1.448 0 2.675.95 3.6.95.865 0 2.222-1.01 3.902-1.01.613 0 2.886.06 4.374 2.19-.13.09-2.383 1.37-2.383 4.19 0 3.26 2.854 4.42 2.955 4.45z" />
@@ -319,10 +327,10 @@ export default function LoginPage() {
                 disabled={oauthLoading !== null}
                 aria-label="Log in with Facebook"
                 title="Log in with Facebook"
-                className="flex h-8 w-8 items-center justify-center rounded-full border border-slate-200 bg-white transition hover:border-[#0D47E3] hover:bg-[#F3F8FF] disabled:opacity-50"
+                className="flex h-9 w-9 items-center justify-center rounded-full border border-slate-200 bg-white shadow-xs transition-all duration-200 ease-out hover:-translate-y-1.5 hover:scale-105 hover:border-[#0D47E3] hover:bg-[#F3F8FF] hover:shadow-[0_10px_20px_-6px_rgba(13,71,227,0.38)] active:translate-y-0 disabled:opacity-50"
               >
                 {oauthLoading === 'facebook' ? (
-                  <Spinner className="h-3.5 w-3.5" />
+                  <Spinner className="h-4 w-4" />
                 ) : (
                   <svg viewBox="0 0 24 24" className="h-4 w-4" aria-hidden="true">
                     <circle cx="12" cy="12" r="11" fill="#1877F2" />

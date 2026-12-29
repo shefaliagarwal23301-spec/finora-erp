@@ -18,7 +18,8 @@ export function FinoraMark({ className = 'h-11 w-11' }: { className?: string }) 
   return (
     <svg
       viewBox="0 0 64 64"
-      className={`${className} drop-shadow-[0_8px_22px_rgba(56,189,248,0.58)]`}
+      shapeRendering="geometricPrecision"
+      className={`${className} drop-shadow-[0_3px_8px_rgba(29,116,255,0.38)]`}
       aria-hidden="true"
     >
       <defs>
@@ -71,51 +72,47 @@ export function FinoraLogo({
   return (
     <div className={`inline-flex flex-col ${align === 'center' ? 'items-center text-center' : 'items-start text-left'}`}>
       <div className="relative inline-flex items-center justify-center">
-        {/* Outer Neon Halo */}
+        {/* Crisp subtle outer aura */}
         <span
           aria-hidden="true"
-          className={`pointer-events-none absolute -inset-1.5 rounded-3xl blur-xl ${
-            isDarkBg ? 'bg-[#38BDF8]/40' : 'bg-[#1D74FF]/25'
+          className={`pointer-events-none absolute -inset-1 rounded-3xl blur-md ${
+            isDarkBg ? 'bg-[#38BDF8]/30' : 'bg-[#1D74FF]/15'
           }`}
         />
-        {/* Sleek Glassmorphic Emblem Frame */}
+        {/* Unified Deep-Navy Glassmorphic Emblem Frame across Left, Right & Sidebar */}
         <span
-          className={`relative inline-flex items-center justify-center ${boxPad} ${
-            isDarkBg
-              ? 'border border-[#38BDF8]/55 bg-gradient-to-br from-[#0B2D74]/95 via-[#071D4E]/95 to-[#1D74FF]/35 shadow-[0_0_26px_-4px_rgba(56,189,248,0.65),inset_0_1px_1px_rgba(255,255,255,0.35)]'
-              : 'border border-[#93C5FD]/80 bg-gradient-to-br from-white via-[#EFF6FF] to-[#DBEAFE] shadow-[0_10px_26px_-6px_rgba(13,71,227,0.35),inset_0_1px_1px_rgba(255,255,255,0.9)]'
-          }`}
+          className={`relative inline-flex items-center justify-center ${boxPad} border border-[#38BDF8]/55 bg-gradient-to-br from-[#061C42] via-[#0B2D74] to-[#0D47E3] shadow-[0_8px_20px_-6px_rgba(13,71,227,0.55),inset_0_1px_1px_rgba(255,255,255,0.3)]`}
         >
           <FinoraMark className={markSize} />
         </span>
       </div>
 
-      <div className="mt-2.5 flex items-start">
+      <div className="mt-2.5 flex items-start antialiased">
         <span
-          className={`font-black tracking-[0.2em] leading-none ${wordSize} ${
+          className={`font-black tracking-[0.18em] leading-none ${wordSize} ${
             isDarkBg
-              ? 'bg-gradient-to-r from-[#FFFFFF] via-[#BAE6FD] to-[#38BDF8] bg-clip-text text-transparent drop-shadow-[0_0_18px_rgba(56,189,248,0.65)]'
-              : 'bg-gradient-to-r from-[#061C42] via-[#0D47E3] to-[#0EA5E9] bg-clip-text text-transparent'
+              ? 'text-white'
+              : 'bg-gradient-to-r from-[#061C42] via-[#0D47E3] to-[#1D74FF] bg-clip-text text-transparent'
           }`}
         >
           FINORA
         </span>
         <span
-          className={`ml-1 text-[9.5px] font-extrabold ${
-            isDarkBg ? 'text-[#7DD3FC] drop-shadow-[0_0_8px_#38BDF8]' : 'text-[#0D66F5]'
+          className={`ml-0.5 text-[9.5px] font-extrabold ${
+            isDarkBg ? 'text-[#7DD3FC]' : 'text-[#0D47E3]'
           }`}
         >
           ™
         </span>
       </div>
 
-      {/* Luminous Neon Divider Beam */}
-      <div className="mt-2 flex items-center justify-center gap-1.5">
+      {/* Crisp Divider Beam */}
+      <div className="mt-1.5 flex items-center justify-center">
         <span
-          className={`h-[2px] w-16 rounded-full ${
+          className={`h-[2px] w-14 rounded-full ${
             isDarkBg
-              ? 'bg-gradient-to-r from-transparent via-[#38BDF8] to-transparent shadow-[0_0_12px_#38BDF8]'
-              : 'bg-gradient-to-r from-transparent via-[#1D74FF] to-transparent'
+              ? 'bg-gradient-to-r from-transparent via-[#38BDF8] to-transparent'
+              : 'bg-gradient-to-r from-transparent via-[#0D47E3] to-transparent'
           }`}
         />
       </div>
@@ -123,7 +120,7 @@ export function FinoraLogo({
       {showSubtitle && (
         <p
           className={`mt-1.5 text-[11px] font-semibold tracking-[0.12em] uppercase ${
-            isDarkBg ? 'text-sky-200/90' : 'text-[#526583]'
+            isDarkBg ? 'text-sky-200/95' : 'text-[#526583]'
           }`}
         >
           Financial Management ERP
