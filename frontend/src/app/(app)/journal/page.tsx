@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { Suspense, useState } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { BookOpen, CheckCircle2, ChevronRight, IndianRupee, Plus, Search, Trash2, X } from 'lucide-react';
+import { BookOpen, CheckCircle2, ChevronRight, IndianRupee, Pencil, Plus, Search, Trash2, X } from 'lucide-react';
 import { apiFetch } from '@/lib/api';
 import { useAuth } from '@/lib/auth';
 import { formatDate, formatMoney } from '@/lib/format';
@@ -245,6 +245,20 @@ function JournalListPage() {
                     </td>
                     <td className="whitespace-nowrap px-4 py-3.5 text-right">
                       <div className="inline-flex items-center gap-1.5">
+                        {canWrite && (
+                          <button
+                            type="button"
+                            title="Edit entry"
+                            aria-label={`Edit ${entry.entryNo}`}
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              router.push(`/journal/new?edit=${entry.id}`);
+                            }}
+                            className="rounded-lg border border-[#CFE2FF] bg-[#EEF4FF] p-1.5 text-[#0D47E3] transition-all duration-150 hover:-translate-y-0.5 hover:border-[#0D47E3] hover:bg-[#DCE9FF] hover:text-[#061C42] hover:shadow-xs"
+                          >
+                            <Pencil className="h-3.5 w-3.5" />
+                          </button>
+                        )}
                         {canDeleteEntry && (
                           <button
                             type="button"
@@ -256,7 +270,7 @@ function JournalListPage() {
                                 deleteEntry.mutate(entry.id);
                               }
                             }}
-                            className="rounded-lg border border-slate-200 bg-slate-100 p-1.5 text-slate-500 transition-all duration-150 hover:-translate-y-0.5 hover:border-slate-300 hover:bg-slate-200 hover:text-slate-700"
+                            className="rounded-lg border border-rose-200 bg-rose-50 p-1.5 text-rose-600 transition-all duration-150 hover:-translate-y-0.5 hover:border-rose-300 hover:bg-rose-100 hover:text-rose-700 hover:shadow-xs"
                           >
                             <Trash2 className="h-3.5 w-3.5" />
                           </button>

@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { useParams, useRouter } from 'next/navigation';
 import { useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { ArrowLeft, CheckCircle2, RotateCcw, Trash2 } from 'lucide-react';
+import { ArrowLeft, CheckCircle2, Pencil, RotateCcw, Trash2 } from 'lucide-react';
 import { apiFetch, ApiError } from '@/lib/api';
 import { useAuth } from '@/lib/auth';
 import { formatDate, formatMoney } from '@/lib/format';
@@ -120,6 +120,14 @@ export default function JournalEntryPage() {
           <>
             {data.is_demo && <DemoBadge />}
             <StatusPill status={data.status} />
+            {can('company_admin', 'finance_manager', 'accountant') && (
+              <Link
+                href={`/journal/new?edit=${data.id}`}
+                className="btn-ghost !border-[#CFE2FF] !bg-[#EEF4FF] !text-[#0D47E3] hover:!border-[#0D47E3] hover:!bg-[#DCE9FF]"
+              >
+                <Pencil className="h-4 w-4" /> Edit
+              </Link>
+            )}
             {canPost && data.status === 'draft' && (
               <button className="btn-primary" onClick={() => post.mutate()} disabled={post.isPending}>
                 {post.isPending ? <Spinner /> : <CheckCircle2 className="h-4 w-4" />} Post entry
