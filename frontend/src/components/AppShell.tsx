@@ -13,6 +13,8 @@ import {
   Search,
   Settings,
   UserCircle2,
+  Volume2,
+  VolumeX,
   X,
 } from 'lucide-react';
 import { useAuth } from '@/lib/auth';
@@ -20,6 +22,14 @@ import { apiFetch } from '@/lib/api';
 import { AuditLog } from '@/lib/types';
 import { FinoraLogo } from '@/components/FinoraLogo';
 import { SidebarFinanceIcon } from '@/components/FinanceIcons';
+import {
+  SOUND_PREFS_EVENT,
+  isNotifSoundsEnabled,
+  isUiSoundsEnabled,
+  playBubbleClickSound,
+  playNotificationSound,
+  setNotifSoundsEnabled,
+} from '@/lib/soundEffects';
 
 type SidebarNavIconName =
   | 'dashboard'
@@ -65,6 +75,7 @@ const QUICK_SEARCH_LINKS = [
   { label: 'Invoices', href: '/invoices', group: 'Reports' },
   { label: 'Audit Trail', href: '/audit', group: 'Reports' },
   { label: 'Company Settings', href: '/settings/company', group: 'Settings' },
+  { label: 'Sound & Alerts', href: '/settings/sound', group: 'Settings' },
   { label: 'My Profile & Picture', href: '/settings/profile', group: 'Settings' },
   { label: 'Help & Support', href: '/help', group: 'Support' },
 ];
@@ -111,11 +122,46 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const [notifOpen, setNotifOpen] = useState(false);
   const [notifs, setNotifs] = useState<AuditLog[]>([]);
   const [notifLoaded, setNotifLoaded] = useState(false);
+  const prevNotifTopIdRef = useRef<AuditLog['id'] | null>(null);
+
+  const [uiSoundOn, setUiSoundOn] = useState(true);
+  const [notifSoundOn, setNotifSoundOn] = useState(true);
 
   const [profileOpen, setProfileOpen] = useState(false);
   const [logoutModalOpen, setLogoutModalOpen] = useState(false);
   const profileRef = useRef<HTMLDivElement>(null);
   const notifRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const syncSoundPrefs = () => {
+      setUiSoundOn(isUiSoundsEnabled());
+      setNotifSoundOn(isNotifSoundsEnabled());
+    };
+    syncSoundPrefs();
+    window.addEventListener(SOUND_PREFS_EVENT, syncSoundPrefs);
+    window.addEventListener('storage', syncSoundPrefs);
+    return () => {
+      window.removeEventListener(SOUND_PREFS_EVENT, syncSoundPrefs);
+      window.removeEventListener('storage', syncSoundPrefs);
+    };
+  }, []);
+
+  useEffect(() => {
+    const onInteractiveClick = (e: MouseEvent) => {
+      if (!uiSoundOn) return;
+      const target = e.target as HTMLElement | null;
+      if (!target) return;
+      if (target.closest('[data-sound="none"], [data-sound="notification"]')) return;
+      const interactive = target.closest(
+        'button:not(:disabled), a[href], [role="button"], select, summary, input[type="checkbox"], [data-sound="bubble"]',
+      );
+      if (interactive) {
+        void playBubbleClickSound();
+      }
+    };
+    document.addEventListener('click', onInteractiveClick, true);
+    return () => document.removeEventListener('click', onInteractiveClick, true);
+  }, [uiSoundOn]);
 
   useEffect(() => {
     setMobileOpen(false);
@@ -164,7 +210,13 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     if (!token || (!canDo('reports', 'read') && !canDo('audit', 'read'))) return;
     apiFetch<{ data: AuditLog[] }>('/api/audit-logs?limit=6', { token })
       .then((res) => {
-        setNotifs(res.data ?? []);
+        const list = res.data ?? [];
+        const newestId = list[0]?.id ?? null;
+        if (prevNotifTopIdRef.current !== null && newestId !== null && prevNotifTopIdRef.current !== newestId) {
+          void playNotificationSound();
+        }
+        prevNotifTopIdRef.current = newestId;
+        setNotifs(list);
         setNotifLoaded(true);
       })
       .catch(() => setNotifLoaded(true));
@@ -510,7 +562,14 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                   type="button"
                   aria-label="Notifications"
                   title="Notifications"
-                  onClick={() => setNotifOpen((v) => !v)}
+                  data-sound="notification"
+                  onClick={() => {
+                    const next = !notifOpen;
+                    setNotifOpen(next);
+                    if (next) {
+                      void playNotificationSound();
+                    }
+                  }}
                   className="group relative flex h-10 w-10 items-center justify-center rounded-full bg-white text-[#0B1E47] border border-[#DCE8FA] shadow-xs transition-all duration-200 ease-out hover:-translate-y-1 hover:scale-105 hover:border-[#0D47E3] hover:bg-[#F3F8FF] hover:text-[#0D47E3] hover:shadow-[0_10px_20px_-6px_rgba(13,71,227,0.35)] active:translate-y-0"
                 >
                   <Bell className="h-[18px] w-[18px] transition-transform duration-200 group-hover:scale-105" />
@@ -523,15 +582,36 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
                 {notifOpen && (
                   <div className="absolute right-0 top-12 z-40 w-80 overflow-hidden rounded-2xl border border-[#DCE8FA] bg-white shadow-xl">
-                    <div className="flex items-center justify-between border-b border-[#EEF4FC] px-4 py-3">
+                    <div className="flex items-center justify-between gap-2 border-b border-[#EEF4FC] px-4 py-3">
                       <span className="text-[13px] font-bold text-[#0B1E47]">Recent Activity</span>
-                      <Link
-                        href="/audit"
-                        onClick={() => setNotifOpen(false)}
-                        className="text-[11.5px] font-semibold text-[#0D47E3] hover:underline"
-                      >
-                        Audit Trail
-                      </Link>
+                      <div className="flex items-center gap-2">
+                        <button
+                          type="button"
+                          data-sound="none"
+                          onClick={() => {
+                            const next = !notifSoundOn;
+                            setNotifSoundsEnabled(next);
+                            setNotifSoundOn(next);
+                            if (next) void playNotificationSound(true);
+                          }}
+                          title={notifSoundOn ? 'Mute notification sound' : 'Enable notification sound'}
+                          className={`inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[10.5px] font-bold transition ${
+                            notifSoundOn
+                              ? 'border-[#CFE2FF] bg-[#EEF4FF] text-[#0D47E3]'
+                              : 'border-slate-200 bg-slate-100 text-slate-500'
+                          }`}
+                        >
+                          {notifSoundOn ? <Volume2 className="h-3 w-3" /> : <VolumeX className="h-3 w-3" />}
+                          {notifSoundOn ? 'ON' : 'OFF'}
+                        </button>
+                        <Link
+                          href="/audit"
+                          onClick={() => setNotifOpen(false)}
+                          className="text-[11.5px] font-semibold text-[#0D47E3] hover:underline"
+                        >
+                          Audit Trail
+                        </Link>
+                      </div>
                     </div>
                     <div className="max-h-72 divide-y divide-[#F1F5F9] overflow-y-auto">
                       {!notifLoaded ? (
@@ -624,6 +704,23 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                       >
                         <UserCircle2 className="h-4 w-4 text-[#0D47E3]" />
                         <span>Company Settings</span>
+                      </Link>
+                      <Link
+                        href="/settings/sound"
+                        onClick={() => setProfileOpen(false)}
+                        className="flex items-center justify-between gap-2.5 rounded-xl px-3 py-2 text-[13px] font-medium text-[#0B1E47] transition hover:bg-[#F1F6FE]"
+                      >
+                        <span className="flex items-center gap-2.5">
+                          <Volume2 className="h-4 w-4 text-[#0D47E3]" />
+                          <span>Sound &amp; Alerts</span>
+                        </span>
+                        <span
+                          className={`rounded-full px-1.5 py-0.5 text-[10px] font-bold ${
+                            uiSoundOn ? 'bg-[#EEF4FF] text-[#0D47E3]' : 'bg-slate-100 text-slate-500'
+                          }`}
+                        >
+                          {uiSoundOn ? 'ON' : 'OFF'}
+                        </span>
                       </Link>
                       <div className="my-1 border-t border-[#EEF4FC]" />
                       <button

@@ -10,6 +10,7 @@ const TABS = [
   { href: '/settings/company', label: 'Company Profile', show: (m: string[]) => m.includes('settings:view') },
   { href: '/settings/financial-year', label: 'Financial Year', show: (m: string[]) => m.includes('settings:view') },
   { href: '/settings/users', label: 'Users & Roles', show: (m: string[]) => m.includes('users:view') },
+  { href: '/settings/sound', label: 'Sound & Alerts', show: () => true },
   { href: '/settings/profile', label: 'My Profile', show: () => true },
 ];
 
