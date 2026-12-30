@@ -75,8 +75,8 @@ export default function InvoicePrintPage() {
   });
 
   useEffect(() => {
-    document.body.classList.add('bg-[#F4F6FB]');
-    return () => document.body.classList.remove('bg-[#F4F6FB]');
+    document.body.classList.add('bg-[#EEF4FC]');
+    return () => document.body.classList.remove('bg-[#EEF4FC]');
   }, []);
 
   if (isLoading) {
@@ -107,23 +107,32 @@ export default function InvoicePrintPage() {
 
   return (
     <div className="mx-auto max-w-[820px] px-2 py-4 sm:px-4 print:max-w-none print:p-0">
-      {/* Screen-only action bar */}
-      <div className="mb-5 flex flex-wrap items-center justify-between gap-3 print:hidden">
+      {/* Screen-only FINORA themed action bar */}
+      <div className="mb-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#D4E2F7] bg-white/90 px-4 py-3 shadow-xs backdrop-blur-xs print:hidden">
         <Link
           href={`/invoices/${id}`}
-          className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-600 transition hover:border-slate-300 hover:text-[#0F2557]"
+          className="inline-flex items-center gap-1.5 rounded-xl border border-[#CFE2FF] bg-[#EEF4FF] px-3.5 py-2 text-xs font-bold text-[#0D47E3] transition hover:-translate-y-0.5 hover:border-[#0D47E3] hover:bg-white hover:text-[#061C42]"
         >
           <ArrowLeft className="h-3.5 w-3.5" /> Back to invoice
         </Link>
-        <button className="btn-primary shadow-md" onClick={() => window.print()}>
-          <Printer className="h-4 w-4" /> Print / Save PDF
-        </button>
+        <div className="flex items-center gap-2.5">
+          <span className="hidden text-[11.5px] font-semibold text-[#526583] sm:inline">
+            Ink-friendly light grey layout ready for print
+          </span>
+          <button
+            type="button"
+            onClick={() => window.print()}
+            className="inline-flex h-10 items-center gap-2 rounded-xl border border-[#1D74FF]/50 bg-gradient-to-r from-[#061C42] via-[#0B3480] to-[#0D47E3] px-4 text-xs font-bold text-white shadow-[0_8px_20px_-6px_rgba(6,28,66,0.5)] transition hover:-translate-y-0.5 hover:brightness-110"
+          >
+            <Printer className="h-4 w-4 text-[#93C5FD]" /> Print / Save PDF
+          </button>
+        </div>
       </div>
 
-      {/* Minimal Executive Invoice Sheet */}
-      <div className="overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-[0_20px_60px_-24px_rgba(15,23,42,0.22)] print:rounded-none print:border-0 print:shadow-none">
-        {/* Top accent strip */}
-        <div className="h-2 bg-gradient-to-r from-[#08162E] via-[#0F2557] to-[#1D4ED8]" />
+      {/* Low-Ink Executive Invoice Sheet (Soft Cool-Grey & Subtle FINORA Theme) */}
+      <div className="overflow-hidden rounded-2xl border border-[#D4E2F7] bg-white shadow-[0_20px_60px_-24px_rgba(13,71,227,0.22)] print:rounded-none print:border-0 print:shadow-none">
+        {/* Subtle low-ink blue-grey top accent strip */}
+        <div className="h-1.5 bg-gradient-to-r from-[#CBD5E1] via-[#3B82F6] to-[#BFDBFE] print:bg-[#D1D5DB]" />
 
         <div className="p-7 sm:p-10 print:p-6">
           {/* Header */}
@@ -219,11 +228,11 @@ export default function InvoicePrintPage() {
             </div>
           </div>
 
-          {/* Line items table */}
-          <div className="overflow-x-auto rounded-xl border border-slate-200/90">
+          {/* Line items table — light cool-grey header so printing saves ink */}
+          <div className="overflow-x-auto rounded-xl border border-slate-300/80">
             <table className="w-full text-xs">
               <thead>
-                <tr className="bg-[#0B1F3A] text-left text-[10px] font-bold uppercase tracking-wider text-white">
+                <tr className="border-b border-slate-300 bg-[#EDF2F7] text-left text-[10px] font-bold uppercase tracking-wider text-[#1E3A8A] print:bg-[#F3F4F6] print:text-[#1F2937]">
                   <th className="w-10 px-4 py-3">#</th>
                   <th className="px-3 py-3">Description</th>
                   <th className="px-3 py-3 text-right">Qty</th>
@@ -232,9 +241,9 @@ export default function InvoicePrintPage() {
                   <th className="px-4 py-3 text-right">Amount</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100">
+              <tbody className="divide-y divide-slate-200/75">
                 {d.lines.map((line, index) => (
-                  <tr key={index} className={index % 2 === 1 ? 'bg-slate-50/40' : 'bg-white'}>
+                  <tr key={index} className={index % 2 === 1 ? 'bg-[#F8FAFC] print:bg-[#FAFAFA]' : 'bg-white'}>
                     <td className="px-4 py-3.5 font-semibold tabular-nums text-slate-400">
                       {String(index + 1).padStart(2, '0')}
                     </td>
@@ -296,7 +305,7 @@ export default function InvoicePrintPage() {
                 )}
               </div>
 
-              <div className="mt-3 flex items-center justify-between rounded-lg bg-[#0B1F3A] px-3.5 py-2.5 text-sm font-bold text-white">
+              <div className="mt-3 flex items-center justify-between rounded-lg border border-[#93C5FD] bg-[#EFF6FF] px-3.5 py-2.5 text-sm font-bold text-[#0F2557] print:border-[#9CA3AF] print:bg-[#F3F4F6] print:text-[#111827]">
                 <span>Total</span>
                 <span className="tabular-nums">{formatAmount(d.invoice.total, currency)}</span>
               </div>

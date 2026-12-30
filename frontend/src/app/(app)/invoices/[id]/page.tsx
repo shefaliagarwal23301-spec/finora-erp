@@ -127,10 +127,21 @@ export default function InvoiceDetailPage() {
             actions={
               <div className="flex flex-wrap items-center gap-2">
                 <StatusPill status={data.status} />
-                <Link href={`/invoices/${id}/print`} className="btn-ghost"><Printer className="h-4 w-4" /> Print view</Link>
+                <Link
+                  href={`/invoices/${id}/print`}
+                  className="inline-flex h-10 items-center gap-2 rounded-xl border border-[#CFE2FF] bg-[#EEF4FF] px-3.5 text-xs font-bold text-[#0D47E3] transition hover:-translate-y-0.5 hover:border-[#0D47E3] hover:bg-white"
+                >
+                  <Printer className="h-4 w-4" /> Print view
+                </Link>
                 {data.storedStatus === 'draft' && (
                   <Can module="invoices" action="manage">
-                    <button className="btn-primary" onClick={postInvoice} disabled={busy}>{busy ? <Spinner /> : null} Post invoice</button>
+                    <button
+                      className="inline-flex h-10 items-center gap-2 rounded-xl border border-[#1D74FF]/50 bg-gradient-to-r from-[#061C42] via-[#0B3480] to-[#0D47E3] px-4 text-xs font-bold text-white shadow-sm transition hover:-translate-y-0.5 hover:brightness-110"
+                      onClick={postInvoice}
+                      disabled={busy}
+                    >
+                      {busy ? <Spinner /> : null} Post invoice
+                    </button>
                   </Can>
                 )}
               </div>
@@ -140,33 +151,33 @@ export default function InvoiceDetailPage() {
           {error && <Alert>{error}</Alert>}
 
           <div className="grid gap-5 lg:grid-cols-3">
-            <div className="card overflow-hidden lg:col-span-2">
-              <div className="grid gap-3 border-b border-line px-5 py-4 text-sm sm:grid-cols-3">
-                <div><p className="text-[10px] uppercase text-ink-faint">Issue date</p><p className="font-medium">{formatDate(data.issueDate)}</p></div>
-                <div><p className="text-[10px] uppercase text-ink-faint">Due date</p><p className="font-medium">{data.dueDate ? formatDate(data.dueDate) : '—'}</p></div>
-                <div><p className="text-[10px] uppercase text-ink-faint">Journal entry</p>
-                  {data.journalEntryId ? <Link href={`/journal/${data.journalEntryId}`} className="font-semibold text-brand hover:underline">View entry</Link> : <p className="text-ink-muted">Not posted</p>}
+            <div className="overflow-hidden rounded-2xl border border-[#D4E2F7] bg-white shadow-[0_8px_28px_-14px_rgba(11,31,58,0.14)] lg:col-span-2">
+              <div className="grid gap-3 border-b border-[#DCE8FA] bg-[#F4F8FF] px-5 py-4 text-sm sm:grid-cols-3">
+                <div><p className="text-[10px] font-bold uppercase tracking-wider text-[#526583]">Issue date</p><p className="font-bold text-[#061C42]">{formatDate(data.issueDate)}</p></div>
+                <div><p className="text-[10px] font-bold uppercase tracking-wider text-[#526583]">Due date</p><p className="font-bold text-[#061C42]">{data.dueDate ? formatDate(data.dueDate) : '—'}</p></div>
+                <div><p className="text-[10px] font-bold uppercase tracking-wider text-[#526583]">Journal entry</p>
+                  {data.journalEntryId ? <Link href={`/journal/${data.journalEntryId}`} className="font-bold text-[#0D47E3] hover:underline">View entry</Link> : <p className="text-[#64748B]">Not posted</p>}
                 </div>
               </div>
               <div className="overflow-x-auto">
                 <table className="w-full text-sm">
                   <thead>
-                    <tr className="table-head">
-                      <th className="px-5 py-2.5">Description</th>
-                      <th className="px-4 py-2.5 text-right">Qty</th>
-                      <th className="px-4 py-2.5 text-right">Rate</th>
-                      <th className="px-4 py-2.5 text-right">GST</th>
-                      <th className="px-4 py-2.5 text-right">Amount</th>
+                    <tr className="bg-gradient-to-r from-[#061C42] via-[#0B2D70] to-[#0D47E3] text-left text-[11px] font-bold uppercase tracking-wider text-white">
+                      <th className="px-5 py-3">Description</th>
+                      <th className="px-4 py-3 text-right">Qty</th>
+                      <th className="px-4 py-3 text-right">Rate</th>
+                      <th className="px-4 py-3 text-right">GST</th>
+                      <th className="px-4 py-3 text-right">Amount</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-line">
-                    {data.lines.map((line) => (
-                      <tr key={line.id}>
-                        <td className="px-5 py-3 text-ink">{line.description}</td>
-                        <td className="px-4 py-3 text-right tabular-nums">{line.quantity}</td>
-                        <td className="px-4 py-3 text-right tabular-nums">{formatAmount(line.rate, currency)}</td>
-                        <td className="px-4 py-3 text-right tabular-nums">{line.gstRate}%</td>
-                        <td className="px-4 py-3 text-right tabular-nums">{formatAmount(line.amount, currency)}</td>
+                  <tbody className="divide-y divide-[#E4EEFC]">
+                    {data.lines.map((line, idx) => (
+                      <tr key={line.id} className={idx % 2 === 0 ? 'bg-white' : 'bg-[#F5F9FF]'}>
+                        <td className="px-5 py-3 font-medium text-[#0B1E47]">{line.description}</td>
+                        <td className="px-4 py-3 text-right tabular-nums text-[#526583]">{line.quantity}</td>
+                        <td className="px-4 py-3 text-right tabular-nums text-[#526583]">{formatAmount(line.rate, currency)}</td>
+                        <td className="px-4 py-3 text-right tabular-nums text-[#526583]">{line.gstRate}%</td>
+                        <td className="px-4 py-3 text-right font-bold tabular-nums text-[#061C42]">{formatAmount(line.amount, currency)}</td>
                       </tr>
                     ))}
                   </tbody>
@@ -184,8 +195,9 @@ export default function InvoiceDetailPage() {
               </div>
             </div>
 
-            <div className="card p-5">
-              <p className="text-sm font-semibold text-ink">Record payment</p>
+            <div className="relative overflow-hidden rounded-2xl border border-[#D4E2F7] bg-white p-5 shadow-[0_8px_28px_-14px_rgba(11,31,58,0.14)]">
+              <div className="pointer-events-none absolute inset-x-0 top-0 h-[2.5px] bg-gradient-to-r from-[#061C42] to-[#0D47E3]" />
+              <p className="text-sm font-bold text-[#061C42]">Record payment</p>
               {!canPay ? (
                 <p className="mt-2 text-[12px] text-ink-muted">
                   {data.storedStatus === 'draft' ? 'Post the invoice first.' : 'This invoice has no outstanding balance.'}

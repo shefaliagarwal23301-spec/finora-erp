@@ -443,7 +443,7 @@ function NewOrEditJournalEntry() {
           {canPost && (
             <button
               type="button"
-              className="btn-primary hover:-translate-y-0.5 hover:shadow-[0_12px_26px_-6px_rgba(13,71,227,0.65)]"
+              className="inline-flex h-10 items-center justify-center gap-2 rounded-xl border border-[#1D74FF]/50 bg-gradient-to-r from-[#061C42] via-[#0B3480] to-[#0D47E3] px-5 text-[13px] font-bold text-white shadow-[0_10px_22px_-6px_rgba(6,28,66,0.55)] transition-all duration-150 hover:-translate-y-0.5 hover:shadow-[0_14px_28px_-6px_rgba(13,71,227,0.65)] hover:brightness-110 disabled:translate-y-0 disabled:opacity-45"
               disabled={isSubmitting || !totals.balanced}
               onClick={handleSubmit((v) => save(v, true))}
             >

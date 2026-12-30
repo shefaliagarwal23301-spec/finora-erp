@@ -1,8 +1,8 @@
 'use client';
 
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
-import { useEffect, useMemo, useState } from 'react';
+import { useRouter, useSearchParams } from 'next/navigation';
+import { Suspense, useEffect, useMemo, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import {
   ArrowUpDown,
@@ -83,10 +83,12 @@ function getPresetDates(preset: DatePreset): { from: string; to: string } {
   };
 }
 
-export default function LedgerPage() {
+function LedgerContent() {
   const router = useRouter();
+  const searchParams = useSearchParams();
+  const requestedAccountId = searchParams?.get('accountId') ?? '';
   const { token, me, can } = useAuth();
-  const [accountId, setAccountId] = useState('');
+  const [accountId, setAccountId] = useState(requestedAccountId);
   const [from, setFrom] = useState('');
   const [to, setTo] = useState('');
   const [activePreset, setActivePreset] = useState<DatePreset>('all');
@@ -101,15 +103,19 @@ export default function LedgerPage() {
     enabled: !!token,
   });
 
-  // Default to Cash & Bank or first active account so ledger renders right away
+  // Default to requested query param, Cash & Bank, or first active account
   useEffect(() => {
+    if (requestedAccountId) {
+      setAccountId(requestedAccountId);
+      return;
+    }
     const list = accounts.data?.data;
     if (!accountId && list && list.length > 0) {
       const preferred =
         list.find((a) => a.code === '1000' || a.name.toLowerCase().includes('cash')) ?? list[0];
       setAccountId(preferred.id);
     }
-  }, [accounts.data, accountId]);
+  }, [accounts.data, accountId, requestedAccountId]);
 
   const params = new URLSearchParams({ accountId });
   if (from) params.set('from', from);
@@ -415,15 +421,15 @@ export default function LedgerPage() {
               </div>
             </div>
 
-            {/* Dark-Light Mix Export Actions: CSV (Light Royal), XLSX (Deep Navy), PDF (Gradient) */}
+            {/* Unified FINORA Dark-Royal Blue Mix Export Actions: CSV, XLSX, PDF */}
             <div className="flex flex-wrap items-center gap-2">
               <button
                 type="button"
                 onClick={() => exportAs('csv')}
                 disabled={exporting !== null}
-                className="inline-flex items-center gap-1.5 rounded-xl border border-[#CFE2FF] bg-white px-3.5 py-2 text-[11.5px] font-bold uppercase tracking-wide text-[#061C42] shadow-2xs transition-all duration-150 hover:-translate-y-0.5 hover:border-[#0D47E3] hover:bg-[#EEF4FF] hover:text-[#0D47E3] disabled:opacity-50"
+                className="inline-flex items-center gap-1.5 rounded-xl border border-[#1D74FF]/50 bg-gradient-to-r from-[#061C42] via-[#0B3480] to-[#0D47E3] px-3.5 py-2 text-[11.5px] font-bold uppercase tracking-wide text-white shadow-[0_6px_16px_-6px_rgba(6,28,66,0.55)] transition-all duration-150 hover:-translate-y-0.5 hover:brightness-110 disabled:opacity-50"
               >
-                {exporting === 'csv' ? <Spinner className="h-3.5 w-3.5" /> : <FileText className="h-3.5 w-3.5 text-[#0D47E3]" />}
+                {exporting === 'csv' ? <Spinner className="h-3.5 w-3.5" /> : <FileText className="h-3.5 w-3.5 text-[#93C5FD]" />}
                 <span>CSV</span>
               </button>
 
@@ -431,9 +437,9 @@ export default function LedgerPage() {
                 type="button"
                 onClick={() => exportAs('xlsx')}
                 disabled={exporting !== null}
-                className="inline-flex items-center gap-1.5 rounded-xl border border-[#1E3A8A] bg-[#0B2D70] px-3.5 py-2 text-[11.5px] font-bold uppercase tracking-wide text-white shadow-xs transition-all duration-150 hover:-translate-y-0.5 hover:bg-[#0D47E3] disabled:opacity-50"
+                className="inline-flex items-center gap-1.5 rounded-xl border border-[#1D74FF]/50 bg-gradient-to-r from-[#061C42] via-[#0B3480] to-[#0D47E3] px-3.5 py-2 text-[11.5px] font-bold uppercase tracking-wide text-white shadow-[0_6px_16px_-6px_rgba(6,28,66,0.55)] transition-all duration-150 hover:-translate-y-0.5 hover:brightness-110 disabled:opacity-50"
               >
-                {exporting === 'xlsx' ? <Spinner className="h-3.5 w-3.5" /> : <FileSpreadsheet className="h-3.5 w-3.5 text-[#7DD3FC]" />}
+                {exporting === 'xlsx' ? <Spinner className="h-3.5 w-3.5" /> : <FileSpreadsheet className="h-3.5 w-3.5 text-[#93C5FD]" />}
                 <span>XLSX</span>
               </button>
 
@@ -594,5 +600,13 @@ export default function LedgerPage() {
         </div>
       )}
     </div>
+  );
+}
+
+export default function LedgerPage() {
+  return (
+    <Suspense fallback={<div className="card h-96 animate-pulse bg-white/60" />}>
+      <LedgerContent />
+    </Suspense>
   );
 }
